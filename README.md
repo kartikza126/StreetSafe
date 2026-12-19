@@ -1,9 +1,6 @@
 # StreetSafe: NH-19 (Agra to Kanpur) ambulance coverage planner
 
-
-
-
-Road Safety Hackathon 2027, IIT Madras. Demo video: not submitted for this round (optional card). Pitch deck: `docs/StreetSafe_Pitch_Deck.pptx` [Drive link](https://docs.google.com/presentation/d/1wRPCGAGkDPA3nQ7e7X0tEpKcjSJlPg1Q/edit?usp=sharing&ouid=100673566630084406052&rtpof=true&sd=true). Idea document: `docs/StreetSafe_Idea_Document.pdf`.
+Road Safety Hackathon 2027, IIT Madras. Pitch deck: `docs/StreetSafe_Pitch_Deck.pptx` ([Drive link](https://docs.google.com/presentation/d/1wRPCGAGkDPA3nQ7e7X0tEpKcjSJlPg1Q/edit?usp=sharing&ouid=100673566630084406052&rtpof=true&sd=true)). Idea document: `docs/StreetSafe_Idea_Document.pdf`.
 
 > **Read this first**
 > - **Data vintage:** crash locations are MoRTH blackspots from **2011-13**, the only public set we could geocode. The 2025-26 package in `data/new_2025_26/` is used for checks, not for the optimiser (it has no casualty counts or timestamps).
@@ -13,7 +10,7 @@ Road Safety Hackathon 2027, IIT Madras. Demo video: not submitted for this round
 > - **Time of day:** there is no day/night staging, because NH-19 records carry no timestamps. The dashboard shows UP state-level time-of-day shares (`outputs/phase7/`) as context only. Time-banded staging for NH-19 is not built.
 > - **Back-test:** a temporal hold-out on a list chosen with all three years, so optimistic. The 92% headline is in-sample on 20 cells.
 > - **Dashboard:** one HTML file, built by `src/phase6_dashboard.py` from `src/dashboard_template.html` and the output CSVs; Leaflet and map tiles load from the internet.
-- **Cost:** no hardware and no licences; the pilot relocates existing ambulances. Staffing, fuel and post-site costs are not costed.
+> - **Cost:** no hardware and no licences; the pilot relocates existing ambulances. Staffing, fuel and post-site costs are not costed.
 
 ## 1. Theme and problem
 Theme: **Emergency Care that Saves Crash Victims.** Highway ambulances are commonly parked at toll plazas. On NH-19, four toll plazas reach 227 of 593 recorded blackspot deaths (38.28%) within 20 minutes.
@@ -63,9 +60,8 @@ python3 src/phase6_dashboard.py     # reads phase 7 outputs, so run it after pha
 
 **Where it fails:** the two eastern Agra sites fall outside until a 5th unit; severity ties with plain counts; the 2025 sites have no casualty data; travel times ignore traffic and U-turns; Auraiya's Bhagautipur trauma centre has no map pin. Coverage is not availability: the model ignores that one ambulance can serve only one crash at a time. The 20-minute target is an assumption, the optimiser is greedy (not guaranteed optimal), and recommended posts have not been site-surveyed. Selected posts change at 50 km/h. The 20-minute and 40 km/h figures are assumptions.
 
-## 7. Demo and pitch links
- Deck:  
+## 7. Team
+- **Atharv Revat Shukla** — Data & Optimisation Lead. Directed the data cleaning, 1 km grid, response-time model and ambulance optimiser (phases 1–4).
+- **Kartik Chaturvedi** — Validation & Product Lead. Directed the back-test, 2025 check, dashboard, deck and write-up (phases 5–7).
 
-## 8. Team
-Kartik Chaturvedi
-Atharv Revat Shukla
+*Built with AI assistance: Claude (Anthropic) was used for code, analysis and drafting.*
