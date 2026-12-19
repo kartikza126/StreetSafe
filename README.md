@@ -3,7 +3,7 @@
 
 
 
-Road Safety Hackathon 2027, IIT Madras. Demo video: not submitted for this round (optional card). Pitch deck: `docs/StreetSafe_Pitch_Deck.pptx` [\Drive link\](https://docs.google.com/presentation/d/1wRPCGAGkDPA3nQ7e7X0tEpKcjSJlPg1Q/edit?usp=sharing&ouid=100673566630084406052&rtpof=true&sd=true). Idea document: `docs/StreetSafe_Idea_Document.pdf`.
+Road Safety Hackathon 2027, IIT Madras. Demo video: not submitted for this round (optional card). Pitch deck: `docs/StreetSafe_Pitch_Deck.pptx` [Drive link](https://docs.google.com/presentation/d/1wRPCGAGkDPA3nQ7e7X0tEpKcjSJlPg1Q/edit?usp=sharing&ouid=100673566630084406052&rtpof=true&sd=true). Idea document: `docs/StreetSafe_Idea_Document.pdf`.
 
 > **Read this first**
 > - **Data vintage:** crash locations are MoRTH blackspots from **2011-13**, the only public set we could geocode. The 2025-26 package in `data/new_2025_26/` is used for checks, not for the optimiser (it has no casualty counts or timestamps).
