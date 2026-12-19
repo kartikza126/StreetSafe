@@ -75,3 +75,6 @@ html = open(TEMPLATE, encoding="utf-8").read().replace("__DATA__", json.dumps(pa
 out = os.path.join(OUT_DIR, "dashboard.html")
 open(out, "w", encoding="utf-8").write(html)
 print("wrote", out)
+root_out = "index.html"
+open(root_out, "w", encoding="utf-8").write(html)
+print("wrote", root_out)
