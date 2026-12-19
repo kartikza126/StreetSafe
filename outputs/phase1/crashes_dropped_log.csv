@@ -1,0 +1,8 @@
+black_spot_code,district,location,killed,reason
+NHAI-2026-KURSENA,Etawah,Kursena,,"Moved to active_2026_sites.csv (2026 NHAI VUP project, no death count)"
+UP-044,Auraiya,Mandi Auraiya,10.0,Missing lat/lon (geocode_confidence='failed' / unverified landmark)
+UP-047,Auraiya,Dharma kata thana Ajitmal,15.0,Missing lat/lon (geocode_confidence='failed' / unverified landmark)
+UP-004,Agra,Kirwali Tiraha,13.0,Confirmed OFF NH-19 (on_nh19='no'; Kiraoli sits on NH-21)
+UP-005,Agra,Sabzi Mandi Sikandra,27.0,Merged into UP-008+UP-005 to prevent double-counting overlapping MoRTH entry
+UP-048,Auraiya,Muradganj thana Ajitmal,13.0,Merged into UP-041+UP-048 to prevent double-counting overlapping MoRTH entry
+UP-071,Kanpur Nagar,Ramadevi Chauraha,23.0,Merged into UP-076+UP-071 to prevent double-counting overlapping MoRTH entry

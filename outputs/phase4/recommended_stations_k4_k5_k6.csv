@@ -1,0 +1,16 @@
+step,cand_id,name,cand_type,district,lat,lon,marginal_weight_added,marginal_cells_added,cumulative_weight_pct,k_fleet,target_min,speed_kmh
+1,HOSP_6,Ajitmal (Block HWC PHC / CHC),hospital_or_trauma,Auraiya,26.563462,79.316766,1430.0,5,48.23,4,20,40.0
+2,HOT_2939_7950,Hotspot: Khanpur Chauraha (Auraiya),hotspot_centre,Auraiya,26.455388,79.506172,580.0,3,67.79,4,20,40.0
+3,HOT_2934_8032,Hotspot: Nobasta Chauraha (Kanpur Nagar),hotspot_centre,Kanpur Nagar,26.406562,80.324038,400.0,4,81.28,4,20,40.0
+4,HOSP_9,Sarojini Nyadu Emergency Hospital,hospital_or_trauma,Agra,27.188123,78.0016,320.0,4,92.07,4,20,40.0
+1,HOSP_6,Ajitmal (Block HWC PHC / CHC),hospital_or_trauma,Auraiya,26.563462,79.316766,1430.0,5,48.23,5,20,40.0
+2,HOT_2939_7950,Hotspot: Khanpur Chauraha (Auraiya),hotspot_centre,Auraiya,26.455388,79.506172,580.0,3,67.79,5,20,40.0
+3,HOT_2934_8032,Hotspot: Nobasta Chauraha (Kanpur Nagar),hotspot_centre,Kanpur Nagar,26.406562,80.324038,400.0,4,81.28,5,20,40.0
+4,HOSP_9,Sarojini Nyadu Emergency Hospital,hospital_or_trauma,Agra,27.188123,78.0016,320.0,4,92.07,5,20,40.0
+5,HOT_3026_7819,Hotspot: Barahan Tiraha (Agra),hotspot_centre,Agra,27.236562,78.194328,175.0,3,97.98,5,20,40.0
+1,HOSP_6,Ajitmal (Block HWC PHC / CHC),hospital_or_trauma,Auraiya,26.563462,79.316766,1430.0,5,48.23,6,20,40.0
+2,HOT_2939_7950,Hotspot: Khanpur Chauraha (Auraiya),hotspot_centre,Auraiya,26.455388,79.506172,580.0,3,67.79,6,20,40.0
+3,HOT_2934_8032,Hotspot: Nobasta Chauraha (Kanpur Nagar),hotspot_centre,Kanpur Nagar,26.406562,80.324038,400.0,4,81.28,6,20,40.0
+4,HOSP_9,Sarojini Nyadu Emergency Hospital,hospital_or_trauma,Agra,27.188123,78.0016,320.0,4,92.07,6,20,40.0
+5,HOT_3026_7819,Hotspot: Barahan Tiraha (Agra),hotspot_centre,Agra,27.236562,78.194328,175.0,3,97.98,6,20,40.0
+6,HOT_2938_8019,Hotspot: Bhoti chauraha (Kanpur Nagar),hotspot_centre,Kanpur Nagar,26.447639,80.193427,60.0,1,100.0,6,20,40.0

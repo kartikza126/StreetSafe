@@ -1,0 +1,4 @@
+scenario,cells_over_60,deaths_over_60,auraiya_min_transport,auraiya_max_transport
+Original 6 listed trauma centres,15,537,61.4,92.8
+Plus Rama Devi trauma centre (new list),15,537,61.4,92.8
+What-if: also treat Auraiya ASMC as trauma-capable (not designated),14,512,31.8,61.4

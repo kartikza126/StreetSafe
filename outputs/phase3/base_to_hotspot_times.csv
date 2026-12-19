@@ -1,0 +1,81 @@
+cell_id,district,locations,base_name,approx_road_km,approx_time_min_40kmh,approx_time_min_50kmh,method_note
+2950_7931,Auraiya,Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms),Tundla Toll Plaza (NHAI toll plaza),165.28,247.92,198.33,straight_line_x1.3_approx
+2950_7931,Auraiya,Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms),Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),94.47,141.7,113.36,straight_line_x1.3_approx
+2950_7931,Auraiya,Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms),Anantram Toll Plaza (NHAI toll plaza),8.57,12.85,10.28,straight_line_x1.3_approx
+2950_7931,Auraiya,Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms),Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),94.07,141.1,112.88,straight_line_x1.3_approx
+2939_7950,Auraiya,Khanpur Chauraha,Tundla Toll Plaza (NHAI toll plaza),193.56,290.35,232.28,straight_line_x1.3_approx
+2939_7950,Auraiya,Khanpur Chauraha,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),122.37,183.55,146.84,straight_line_x1.3_approx
+2939_7950,Auraiya,Khanpur Chauraha,Anantram Toll Plaza (NHAI toll plaza),36.82,55.23,44.18,straight_line_x1.3_approx
+2939_7950,Auraiya,Khanpur Chauraha,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),67.15,100.72,80.58,straight_line_x1.3_approx
+2946_7938,Auraiya,Muradganj thana ajitmal,Tundla Toll Plaza (NHAI toll plaza),174.84,262.26,209.81,straight_line_x1.3_approx
+2946_7938,Auraiya,Muradganj thana ajitmal,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),103.88,155.82,124.66,straight_line_x1.3_approx
+2946_7938,Auraiya,Muradganj thana ajitmal,Anantram Toll Plaza (NHAI toll plaza),18.07,27.11,21.69,straight_line_x1.3_approx
+2946_7938,Auraiya,Muradganj thana ajitmal,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),84.89,127.33,101.87,straight_line_x1.3_approx
+2934_8038,Kanpur Nagar,Ramadevi Crossing,Tundla Toll Plaza (NHAI toll plaza),296.6,444.9,355.92,straight_line_x1.3_approx
+2934_8038,Kanpur Nagar,Ramadevi Crossing,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),224.38,336.56,269.25,straight_line_x1.3_approx
+2934_8038,Kanpur Nagar,Ramadevi Crossing,Anantram Toll Plaza (NHAI toll plaza),147.13,220.69,176.55,straight_line_x1.3_approx
+2934_8038,Kanpur Nagar,Ramadevi Crossing,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),47.77,71.66,57.33,straight_line_x1.3_approx
+2940_7949,Auraiya,Jallon,Tundla Toll Plaza (NHAI toll plaza),192.1,288.15,230.52,straight_line_x1.3_approx
+2940_7949,Auraiya,Jallon,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),120.87,181.31,145.05,straight_line_x1.3_approx
+2940_7949,Auraiya,Jallon,Anantram Toll Plaza (NHAI toll plaza),35.37,53.05,42.44,straight_line_x1.3_approx
+2940_7949,Auraiya,Jallon,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),68.29,102.43,81.94,straight_line_x1.3_approx
+2951_7940,Auraiya,Pratappur thana Ajitmal,Tundla Toll Plaza (NHAI toll plaza),173.31,259.97,207.97,straight_line_x1.3_approx
+2951_7940,Auraiya,Pratappur thana Ajitmal,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),101.71,152.57,122.06,straight_line_x1.3_approx
+2951_7940,Auraiya,Pratappur thana Ajitmal,Anantram Toll Plaza (NHAI toll plaza),17.69,26.54,21.23,straight_line_x1.3_approx
+2951_7940,Auraiya,Pratappur thana Ajitmal,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),84.11,126.17,100.94,straight_line_x1.3_approx
+3023_7795,Agra,Sabzimandi (500 m),Tundla Toll Plaza (NHAI toll plaza),41.49,62.23,49.78,straight_line_x1.3_approx
+3023_7795,Agra,Sabzimandi (500 m),Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),110.93,166.4,133.12,straight_line_x1.3_approx
+3023_7795,Agra,Sabzimandi (500 m),Anantram Toll Plaza (NHAI toll plaza),191.93,287.89,230.31,straight_line_x1.3_approx
+3023_7795,Agra,Sabzimandi (500 m),Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),292.49,438.74,350.99,straight_line_x1.3_approx
+2954_7923,Auraiya,Lalpur thana Ajitmal,Tundla Toll Plaza (NHAI toll plaza),153.66,230.48,184.39,straight_line_x1.3_approx
+2954_7923,Auraiya,Lalpur thana Ajitmal,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),83.17,124.76,99.81,straight_line_x1.3_approx
+2954_7923,Auraiya,Lalpur thana Ajitmal,Anantram Toll Plaza (NHAI toll plaza),4.05,6.08,4.86,straight_line_x1.3_approx
+2954_7923,Auraiya,Lalpur thana Ajitmal,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),105.55,158.32,126.66,straight_line_x1.3_approx
+2954_7926,Auraiya,Anantram thana Auraiya,Tundla Toll Plaza (NHAI toll plaza),156.77,235.15,188.12,straight_line_x1.3_approx
+2954_7926,Auraiya,Anantram thana Auraiya,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),85.9,128.85,103.08,straight_line_x1.3_approx
+2954_7926,Auraiya,Anantram thana Auraiya,Anantram Toll Plaza (NHAI toll plaza),0.0,0.0,0.0,straight_line_x1.3_approx
+2954_7926,Auraiya,Anantram thana Auraiya,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),101.76,152.64,122.11,straight_line_x1.3_approx
+2934_8032,Kanpur Nagar,Nobasta Chauraha,Tundla Toll Plaza (NHAI toll plaza),289.47,434.21,347.36,straight_line_x1.3_approx
+2934_8032,Kanpur Nagar,Nobasta Chauraha,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),217.18,325.77,260.62,straight_line_x1.3_approx
+2934_8032,Kanpur Nagar,Nobasta Chauraha,Anantram Toll Plaza (NHAI toll plaza),139.3,208.95,167.16,straight_line_x1.3_approx
+2934_8032,Kanpur Nagar,Nobasta Chauraha,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),39.62,59.43,47.55,straight_line_x1.3_approx
+3023_7823,Firozabad,Tundala (1-1 km),Tundla Toll Plaza (NHAI toll plaza),4.65,6.97,5.58,straight_line_x1.3_approx
+3023_7823,Firozabad,Tundala (1-1 km),Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),76.25,114.37,91.5,straight_line_x1.3_approx
+3023_7823,Firozabad,Tundala (1-1 km),Anantram Toll Plaza (NHAI toll plaza),160.16,240.23,192.19,straight_line_x1.3_approx
+3023_7823,Firozabad,Tundala (1-1 km),Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),259.18,388.77,311.02,straight_line_x1.3_approx
+2938_8019,Kanpur Nagar,Bhoti chauraha,Tundla Toll Plaza (NHAI toll plaza),271.62,407.44,325.95,straight_line_x1.3_approx
+2938_8019,Kanpur Nagar,Bhoti chauraha,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),199.31,298.97,239.17,straight_line_x1.3_approx
+2938_8019,Kanpur Nagar,Bhoti chauraha,Anantram Toll Plaza (NHAI toll plaza),121.57,182.36,145.88,straight_line_x1.3_approx
+2938_8019,Kanpur Nagar,Bhoti chauraha,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),24.31,36.47,29.18,straight_line_x1.3_approx
+3023_7796,Agra,Gurudwara,Tundla Toll Plaza (NHAI toll plaza),39.24,58.87,47.09,straight_line_x1.3_approx
+3023_7796,Agra,Gurudwara,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),108.74,163.1,130.48,straight_line_x1.3_approx
+3023_7796,Agra,Gurudwara,Anantram Toll Plaza (NHAI toll plaza),189.87,284.8,227.84,straight_line_x1.3_approx
+3023_7796,Agra,Gurudwara,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),290.38,435.56,348.45,straight_line_x1.3_approx
+3026_7819,Agra,Barahan Tiraha,Tundla Toll Plaza (NHAI toll plaza),10.43,15.65,12.52,straight_line_x1.3_approx
+3026_7819,Agra,Barahan Tiraha,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),82.65,123.97,99.18,straight_line_x1.3_approx
+3026_7819,Agra,Barahan Tiraha,Anantram Toll Plaza (NHAI toll plaza),166.6,249.9,199.92,straight_line_x1.3_approx
+3026_7819,Agra,Barahan Tiraha,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),265.61,398.41,318.73,straight_line_x1.3_approx
+2937_8028,Kanpur Nagar,Kargil petrol pump,Tundla Toll Plaza (NHAI toll plaza),283.44,425.17,340.13,straight_line_x1.3_approx
+2937_8028,Kanpur Nagar,Kargil petrol pump,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),211.18,316.77,253.42,straight_line_x1.3_approx
+2937_8028,Kanpur Nagar,Kargil petrol pump,Anantram Toll Plaza (NHAI toll plaza),133.82,200.73,160.59,straight_line_x1.3_approx
+2937_8028,Kanpur Nagar,Kargil petrol pump,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),35.41,53.11,42.49,straight_line_x1.3_approx
+3023_7806,Agra,Sahadra chungi,Tundla Toll Plaza (NHAI toll plaza),26.18,39.28,31.42,straight_line_x1.3_approx
+3023_7806,Agra,Sahadra chungi,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),96.27,144.41,115.53,straight_line_x1.3_approx
+3023_7806,Agra,Sahadra chungi,Anantram Toll Plaza (NHAI toll plaza),178.4,267.6,214.08,straight_line_x1.3_approx
+3023_7806,Agra,Sahadra chungi,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),278.47,417.7,334.16,straight_line_x1.3_approx
+2935_8032,Kanpur Nagar,Yashodanagar chauraha,Tundla Toll Plaza (NHAI toll plaza),289.11,433.67,346.93,straight_line_x1.3_approx
+2935_8032,Kanpur Nagar,Yashodanagar chauraha,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),216.85,325.27,260.22,straight_line_x1.3_approx
+2935_8032,Kanpur Nagar,Yashodanagar chauraha,Anantram Toll Plaza (NHAI toll plaza),139.29,208.94,167.15,straight_line_x1.3_approx
+2935_8032,Kanpur Nagar,Yashodanagar chauraha,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),40.07,60.1,48.08,straight_line_x1.3_approx
+2939_7951,Auraiya,Dayalpur Auraya,Tundla Toll Plaza (NHAI toll plaza),194.31,291.46,233.17,straight_line_x1.3_approx
+2939_7951,Auraiya,Dayalpur Auraya,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),123.07,184.6,147.68,straight_line_x1.3_approx
+2939_7951,Auraiya,Dayalpur Auraya,Anantram Toll Plaza (NHAI toll plaza),37.58,56.37,45.1,straight_line_x1.3_approx
+2939_7951,Auraiya,Dayalpur Auraya,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),66.26,99.39,79.52,straight_line_x1.3_approx
+3023_7809,Agra,Chaleshar,Tundla Toll Plaza (NHAI toll plaza),23.49,35.23,28.18,straight_line_x1.3_approx
+3023_7809,Agra,Chaleshar,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),93.9,140.85,112.68,straight_line_x1.3_approx
+3023_7809,Agra,Chaleshar,Anantram Toll Plaza (NHAI toll plaza),176.32,264.49,211.59,straight_line_x1.3_approx
+3023_7809,Agra,Chaleshar,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),276.25,414.37,331.5,straight_line_x1.3_approx
+3024_7813,Agra,Kuberpur,Tundla Toll Plaza (NHAI toll plaza),18.25,27.38,21.9,straight_line_x1.3_approx
+3024_7813,Agra,Kuberpur,Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza),89.39,134.08,107.26,straight_line_x1.3_approx
+3024_7813,Agra,Kuberpur,Anantram Toll Plaza (NHAI toll plaza),172.42,258.62,206.9,straight_line_x1.3_approx
+3024_7813,Agra,Kuberpur,Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza),272.02,408.03,326.43,straight_line_x1.3_approx

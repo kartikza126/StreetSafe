@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0208b2071b1c4022cc697f72a8eeacb8 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0208b2071b1c4022cc697f72a8eeacb8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0208b2071b1c4022cc697f72a8eeacb8 = L.map(
+                "map_0208b2071b1c4022cc697f72a8eeacb8",
+                {
+                    center: [26.74228575, 79.16393832499999],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_51d5b1818040a5fc853f7c2ce7bfe883 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_51d5b1818040a5fc853f7c2ce7bfe883.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var feature_group_e4aae73dc95edd9e7927f5ceb753a7ac = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_2581c0e5f6ccf362b658d12ea54fad5e = L.polyline(
+                [[27.2233, 77.9083], [27.2214, 77.9179], [27.2211, 77.9202], [27.2208, 77.9279], [27.22, 77.9321], [27.2175, 77.9444], [27.2169, 77.9472], [27.2153, 77.9515], [27.2148, 77.9543], [27.2142, 77.9556], [27.2128, 77.9582], [27.2109, 77.9624], [27.2099, 77.9657], [27.2097, 77.976], [27.21, 77.9833], [27.2102, 77.9851], [27.211, 77.9942], [27.2112, 77.9968], [27.2116, 78.0], [27.2084, 78.0212], [27.2079, 78.0247], [27.2074, 78.0278], [27.2069, 78.0297], [27.2058, 78.0329], [27.2045, 78.0371], [27.2042, 78.0375], [27.2028, 78.0403], [27.2026, 78.0414], [27.2034, 78.0451], [27.2053, 78.049], [27.2086, 78.0556], [27.2103, 78.0593], [27.2105, 78.0593], [27.2107, 78.0605], [27.2117, 78.068], [27.2123, 78.0707], [27.2135, 78.0729], [27.2161, 78.0758], [27.2173, 78.08], [27.2174, 78.0819], [27.2165, 78.0882], [27.2163, 78.0892], [27.2171, 78.0945], [27.2178, 78.0968], [27.2186, 78.0985], [27.2239, 78.1157], [27.2249, 78.1214], [27.2256, 78.1257], [27.2266, 78.1314], [27.2279, 78.1384], [27.2287, 78.1473], [27.232, 78.1697], [27.2309, 78.1787], [27.2305, 78.1815], [27.2315, 78.1869], [27.2325, 78.1887], [27.2337, 78.1956], [27.2317, 78.2101], [27.2312, 78.2247], [27.2302, 78.2263], [27.2289, 78.2274], [27.2276, 78.2294], [27.227, 78.2338], [27.228, 78.2368], [27.2227, 78.2529], [27.222, 78.2547], [27.2193, 78.2672], [27.2114, 78.2954], [27.2094, 78.3012], [27.2088, 78.3021], [27.2024, 78.3186], [27.1996, 78.3248], [27.1974, 78.3308], [27.1936, 78.3378], [27.1924, 78.3407], [27.192, 78.3451], [27.2005, 78.3644], [27.2061, 78.3868], [27.2062, 78.391], [27.2016, 78.4119], [27.1982, 78.4198], [27.1957, 78.4235], [27.1858, 78.4365], [27.1796, 78.4443], [27.1714, 78.4514], [27.1676, 78.4531], [27.1596, 78.4538], [27.1552, 78.4565], [27.1461, 78.467], [27.1367, 78.478], [27.1336, 78.4824], [27.1313, 78.4886], [27.128, 78.4966], [27.1237, 78.5023], [27.1232, 78.5054], [27.1227, 78.5198], [27.1219, 78.5266], [27.1224, 78.5279], [27.1198, 78.5429], [27.1162, 78.5538], [27.1125, 78.564], [27.1104, 78.5737], [27.1133, 78.5807], [27.1143, 78.5853], [27.1139, 78.5879], [27.1111, 78.594], [27.1067, 78.6001], [27.1016, 78.6079], [27.0958, 78.6105], [27.0926, 78.614], [27.0845, 78.63], [27.0799, 78.6398], [27.0738, 78.651], [27.067, 78.6662], [27.0679, 78.6733], [27.0704, 78.6813], [27.0717, 78.6894], [27.0639, 78.6987], [27.056, 78.7056], [27.0475, 78.7133], [27.0409, 78.7185], [27.034, 78.7232], [27.0284, 78.7293], [27.0217, 78.7403], [27.0113, 78.7552], [27.008, 78.7622], [27.0066, 78.7672], [27.0034, 78.7695], [26.9999, 78.7716], [26.9965, 78.7773], [26.9863, 78.7902], [26.982, 78.7958], [26.9758, 78.8034], [26.972, 78.8081], [26.9668, 78.8143], [26.9632, 78.8187], [26.9524, 78.8302], [26.9473, 78.8369], [26.9417, 78.8437], [26.9328, 78.854], [26.9259, 78.8615], [26.9184, 78.8693], [26.9116, 78.8763], [26.9069, 78.8802], [26.901, 78.8847], [26.8954, 78.8885], [26.8907, 78.8921], [26.8882, 78.8964], [26.886, 78.9023], [26.8834, 78.9048], [26.8768, 78.9099], [26.8714, 78.9141], [26.8676, 78.9175], [26.86, 78.9254], [26.8529, 78.9319], [26.843, 78.9415], [26.8386, 78.9462], [26.8368, 78.9515], [26.8293, 78.9645], [26.8181, 78.9825], [26.8091, 78.9969], [26.8041, 79.0048], [26.7994, 79.0122], [26.7971, 79.0171], [26.7946, 79.0243], [26.7916, 79.0333], [26.79, 79.0356], [26.788, 79.0374], [26.7851, 79.0386], [26.7781, 79.0404], [26.7692, 79.0427], [26.7646, 79.0444], [26.762, 79.0489], [26.7602, 79.0521], [26.7582, 79.0567], [26.7558, 79.0629], [26.7525, 79.0715], [26.7484, 79.0827], [26.7462, 79.0872], [26.7439, 79.0888], [26.7422, 79.0912], [26.7392, 79.097], [26.7359, 79.1034], [26.7258, 79.1157], [26.7167, 79.126], [26.7031, 79.1381], [26.6911, 79.1462], [26.6806, 79.1562], [26.6728, 79.1648], [26.6702, 79.173], [26.6672, 79.1799], [26.6619, 79.1849], [26.6535, 79.1895], [26.6475, 79.1962], [26.642, 79.2044], [26.6378, 79.2152], [26.6335, 79.2202], [26.6269, 79.2237], [26.6199, 79.2279], [26.615, 79.2373], [26.6099, 79.2444], [26.6051, 79.2494], [26.6, 79.2605], [26.5925, 79.2709], [26.5864, 79.2804], [26.5776, 79.2915], [26.5664, 79.3039], [26.553, 79.3185], [26.5498, 79.3244], [26.5463, 79.335], [26.5401, 79.3474], [26.538, 79.3571], [26.5337, 79.368], [26.5272, 79.3813], [26.5183, 79.391], [26.5087, 79.4013], [26.5026, 79.4113], [26.4993, 79.4174], [26.4931, 79.4269], [26.4882, 79.435], [26.4869, 79.4406], [26.4855, 79.4463], [26.482, 79.4607], [26.478, 79.4739], [26.4733, 79.4873], [26.4695, 79.4974], [26.4649, 79.4997], [26.4581, 79.5027], [26.4563, 79.5036], [26.4554, 79.5047], [26.4548, 79.5056], [26.4544, 79.5074], [26.4542, 79.5117], [26.4534, 79.5195], [26.4394, 79.5373], [26.4374, 79.5395], [26.4307, 79.5475], [26.4297, 79.5486], [26.4267, 79.5507], [26.4204, 79.558], [26.4198, 79.5587], [26.4127, 79.5686], [26.404, 79.5848], [26.4033, 79.5857], [26.3984, 79.59], [26.3951, 79.5955], [26.3917, 79.6001], [26.3878, 79.6072], [26.3841, 79.6126], [26.3798, 79.6167], [26.3783, 79.6201], [26.3733, 79.6403], [26.3678, 79.6576], [26.3666, 79.6602], [26.3641, 79.6635], [26.3612, 79.6786], [26.3622, 79.6901], [26.3558, 79.7092], [26.3529, 79.7184], [26.3522, 79.7221], [26.35, 79.7379], [26.3536, 79.7608], [26.3543, 79.7793], [26.3547, 79.7915], [26.3538, 79.795], [26.3562, 79.8215], [26.3566, 79.8293], [26.3553, 79.8434], [26.3587, 79.8565], [26.3594, 79.8588], [26.3619, 79.8611], [26.3647, 79.8639], [26.3706, 79.8783], [26.3719, 79.8814], [26.3714, 79.9267], [26.3722, 79.9395], [26.3725, 79.9425], [26.3737, 79.9464], [26.3744, 79.9479], [26.3746, 79.9484], [26.376, 79.9505], [26.3774, 79.9525], [26.3808, 79.9582], [26.3805, 79.9627], [26.3803, 79.9653], [26.3801, 79.9687], [26.3784, 79.9962], [26.3786, 79.9973], [26.3788, 79.9984], [26.3792, 79.9997], [26.3823, 80.009], [26.39, 80.0306], [26.3995, 80.0515], [26.4169, 80.1129], [26.4193, 80.1224], [26.4196, 80.1245], [26.4157, 80.1391], [26.4154, 80.1408], [26.4175, 80.1459], [26.4186, 80.1466], [26.4221, 80.1494], [26.4232, 80.1511], [26.4237, 80.1545], [26.4244, 80.1566], [26.4252, 80.1581], [26.4286, 80.1609], [26.4317, 80.1667], [26.4328, 80.1702], [26.4341, 80.1731], [26.4423, 80.1854], [26.4461, 80.1903], [26.4557, 80.2051], [26.4569, 80.2112], [26.457, 80.2134], [26.4583, 80.223], [26.4575, 80.2262], [26.4514, 80.242], [26.449, 80.2482], [26.4438, 80.2614], [26.4416, 80.2665], [26.4383, 80.2734], [26.4361, 80.2874], [26.4354, 80.2904], [26.418, 80.3273], [26.4163, 80.3316], [26.4149, 80.3355], [26.4107, 80.3468], [26.405, 80.3576], [26.4025, 80.3621], [26.4014, 80.365], [26.4011, 80.3659], [26.4009, 80.3678], [26.4019, 80.3749], [26.406, 80.381], [26.407, 80.3819], [26.4081, 80.3831], [26.4098, 80.3864], [26.4095, 80.3886], [26.4089, 80.3896], [26.3972, 80.4025], [26.394, 80.4053], [26.3858, 80.4123], [26.3813, 80.416], [26.3695, 80.4268], [26.363, 80.4327], [26.3615, 80.4342], [26.3572, 80.4415], [26.355, 80.4438], [26.3539, 80.4446], [26.3508, 80.447], [26.3467, 80.4499]],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2563eb", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e4aae73dc95edd9e7927f5ceb753a7ac);
+        
+    
+            poly_line_2581c0e5f6ccf362b658d12ea54fad5e.bindTooltip(
+                `<div>
+                     NH-19 (Agra-Kanpur)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e4aae73dc95edd9e7927f5ceb753a7ac.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var feature_group_2969f29d1d48198fd7e5293fb5041609 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_bf762d65966d7d8e30b2234b9f44208a = L.circleMarker(
+                [26.555156, 79.3171705],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.031735084835013, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_6b52117dded63b704fc3d359d80f161b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1520f55147afa649d0ee1a15656607fd = $(`<div id="html_1520f55147afa649d0ee1a15656607fd" style="width: 100.0%; height: 100.0%;"><b>#1 Severity Rank</b> (Count Rank: #1)<br><b>Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms)</b> (Auraiya)<br>Deaths (2011-13): <b>148</b> | Active site-years: 4<br>Severity (5*killed): 740 | Day: 501.7 | Night: 238.3</div>`)[0];
+                popup_6b52117dded63b704fc3d359d80f161b.setContent(html_1520f55147afa649d0ee1a15656607fd);
+            
+        
+
+        circle_marker_bf762d65966d7d8e30b2234b9f44208a.bindPopup(popup_6b52117dded63b704fc3d359d80f161b)
+        ;
+
+        
+    
+    
+            circle_marker_bf762d65966d7d8e30b2234b9f44208a.bindTooltip(
+                `<div>
+                     Sev #1: Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms) (148 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98dd92bb4df8267ea5d1ff35184bffdb = L.circleMarker(
+                [26.455388, 79.506172],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.45949388062143, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_13f9d4f76e069098e48f2c8afeab967e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c4caa2fcb0c57ca48e905187bfdf5f47 = $(`<div id="html_c4caa2fcb0c57ca48e905187bfdf5f47" style="width: 100.0%; height: 100.0%;"><b>#2 Severity Rank</b> (Count Rank: #3)<br><b>Khanpur Chauraha</b> (Auraiya)<br>Deaths (2011-13): <b>67</b> | Active site-years: 3<br>Severity (5*killed): 335 | Day: 227.1 | Night: 107.9</div>`)[0];
+                popup_13f9d4f76e069098e48f2c8afeab967e.setContent(html_c4caa2fcb0c57ca48e905187bfdf5f47);
+            
+        
+
+        circle_marker_98dd92bb4df8267ea5d1ff35184bffdb.bindPopup(popup_13f9d4f76e069098e48f2c8afeab967e)
+        ;
+
+        
+    
+    
+            circle_marker_98dd92bb4df8267ea5d1ff35184bffdb.bindTooltip(
+                `<div>
+                     Sev #2: Khanpur Chauraha (67 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10241eb13aa4132b54dd31848c2bdd56 = L.circleMarker(
+                [26.520941, 79.380718],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.899494936611665, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_e8d3050894eb4b2297336de38cce8098 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4f6bb5cd993756b8ec6fbf66717a4f07 = $(`<div id="html_4f6bb5cd993756b8ec6fbf66717a4f07" style="width: 100.0%; height: 100.0%;"><b>#3 Severity Rank</b> (Count Rank: #4)<br><b>Muradganj thana ajitmal</b> (Auraiya)<br>Deaths (2011-13): <b>50</b> | Active site-years: 3<br>Severity (5*killed): 250 | Day: 169.5 | Night: 80.5</div>`)[0];
+                popup_e8d3050894eb4b2297336de38cce8098.setContent(html_4f6bb5cd993756b8ec6fbf66717a4f07);
+            
+        
+
+        circle_marker_10241eb13aa4132b54dd31848c2bdd56.bindPopup(popup_e8d3050894eb4b2297336de38cce8098)
+        ;
+
+        
+    
+    
+            circle_marker_10241eb13aa4132b54dd31848c2bdd56.bindTooltip(
+                `<div>
+                     Sev #3: Muradganj thana ajitmal (50 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f16e4241290339d072355b4239bf3696 = L.circleMarker(
+                [26.411502, 80.386751],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.742997197757758, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_f9668946530a3af17a1513b82ff8e206 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_75c71d2972190b5c10329fdb2ed30d51 = $(`<div id="html_75c71d2972190b5c10329fdb2ed30d51" style="width: 100.0%; height: 100.0%;"><b>#4 Severity Rank</b> (Count Rank: #5)<br><b>Ramadevi Crossing</b> (Kanpur Nagar)<br>Deaths (2011-13): <b>39</b> | Active site-years: 3<br>Severity (5*killed): 195 | Day: 132.2 | Night: 62.8</div>`)[0];
+                popup_f9668946530a3af17a1513b82ff8e206.setContent(html_75c71d2972190b5c10329fdb2ed30d51);
+            
+        
+
+        circle_marker_f16e4241290339d072355b4239bf3696.bindPopup(popup_f9668946530a3af17a1513b82ff8e206)
+        ;
+
+        
+    
+    
+            circle_marker_f16e4241290339d072355b4239bf3696.bindTooltip(
+                `<div>
+                     Sev #4: Ramadevi Crossing (39 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b8ea53b2117ddd7e8ed50c44749d2e0 = L.circleMarker(
+                [26.463513, 79.498703],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.742997197757758, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_b157ff5985de2ab48a10019d34fa7ecc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d9a60d7c4ae68982c0a1b58549706e91 = $(`<div id="html_d9a60d7c4ae68982c0a1b58549706e91" style="width: 100.0%; height: 100.0%;"><b>#5 Severity Rank</b> (Count Rank: #2)<br><b>Jallon</b> (Auraiya)<br>Deaths (2011-13): <b>39</b> | Active site-years: 3<br>Severity (5*killed): 195 | Day: 132.2 | Night: 62.8</div>`)[0];
+                popup_b157ff5985de2ab48a10019d34fa7ecc.setContent(html_d9a60d7c4ae68982c0a1b58549706e91);
+            
+        
+
+        circle_marker_8b8ea53b2117ddd7e8ed50c44749d2e0.bindPopup(popup_b157ff5985de2ab48a10019d34fa7ecc)
+        ;
+
+        
+    
+    
+            circle_marker_8b8ea53b2117ddd7e8ed50c44749d2e0.bindTooltip(
+                `<div>
+                     Sev #5: Jallon (39 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8eb546c650f428754b21361e094cb2af = L.circleMarker(
+                [26.566389, 79.401111],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.16333265278342, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_e62da4c32ba5cf53d71d7e991d421847 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c387ab75317762eba3d16202d614a891 = $(`<div id="html_c387ab75317762eba3d16202d614a891" style="width: 100.0%; height: 100.0%;"><b>#6 Severity Rank</b> (Count Rank: #11)<br><b>Pratappur thana Ajitmal</b> (Auraiya)<br>Deaths (2011-13): <b>34</b> | Active site-years: 2<br>Severity (5*killed): 170 | Day: 115.2 | Night: 54.8</div>`)[0];
+                popup_e62da4c32ba5cf53d71d7e991d421847.setContent(html_c387ab75317762eba3d16202d614a891);
+            
+        
+
+        circle_marker_8eb546c650f428754b21361e094cb2af.bindPopup(popup_e62da4c32ba5cf53d71d7e991d421847)
+        ;
+
+        
+    
+    
+            circle_marker_8eb546c650f428754b21361e094cb2af.bindTooltip(
+                `<div>
+                     Sev #6: Pratappur thana Ajitmal (34 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77f44e17056456c9e9eae2f63565b867 = L.circleMarker(
+                [27.21273, 77.950149],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.79487010796203, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_912966e21c4ffb5ea1a15ddb24b4c62f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_68f2c74883fa26c2a1cf5c8df608a5f5 = $(`<div id="html_68f2c74883fa26c2a1cf5c8df608a5f5" style="width: 100.0%; height: 100.0%;"><b>#7 Severity Rank</b> (Count Rank: #6)<br><b>Sabzimandi (500 m)</b> (Agra)<br>Deaths (2011-13): <b>31</b> | Active site-years: 3<br>Severity (5*killed): 155 | Day: 105.1 | Night: 49.9</div>`)[0];
+                popup_912966e21c4ffb5ea1a15ddb24b4c62f.setContent(html_68f2c74883fa26c2a1cf5c8df608a5f5);
+            
+        
+
+        circle_marker_77f44e17056456c9e9eae2f63565b867.bindPopup(popup_912966e21c4ffb5ea1a15ddb24b4c62f)
+        ;
+
+        
+    
+    
+            circle_marker_77f44e17056456c9e9eae2f63565b867.bindTooltip(
+                `<div>
+                     Sev #7: Sabzimandi (500 m) (31 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5dae5b2b8ea1ea283efc5c6dc2d9b04e = L.circleMarker(
+                [26.592937, 79.236761],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.539230729988304, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_d054e5923b6b6351e80577a409dce7e7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7481503c33222b1e34e690d94d21cde8 = $(`<div id="html_7481503c33222b1e34e690d94d21cde8" style="width: 100.0%; height: 100.0%;"><b>#8 Severity Rank</b> (Count Rank: #9)<br><b>Lalpur thana Ajitmal</b> (Auraiya)<br>Deaths (2011-13): <b>29</b> | Active site-years: 2<br>Severity (5*killed): 145 | Day: 98.3 | Night: 46.7</div>`)[0];
+                popup_d054e5923b6b6351e80577a409dce7e7.setContent(html_7481503c33222b1e34e690d94d21cde8);
+            
+        
+
+        circle_marker_5dae5b2b8ea1ea283efc5c6dc2d9b04e.bindPopup(popup_d054e5923b6b6351e80577a409dce7e7)
+        ;
+
+        
+    
+    
+            circle_marker_5dae5b2b8ea1ea283efc5c6dc2d9b04e.bindTooltip(
+                `<div>
+                     Sev #8: Lalpur thana Ajitmal (29 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efab310abbd87595a124e722bf7184a0 = L.circleMarker(
+                [26.594931, 79.268034],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_4fec35382f66f2c821f67943080af902 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ed7fad9083ed849eb8da3de93e5e66b3 = $(`<div id="html_ed7fad9083ed849eb8da3de93e5e66b3" style="width: 100.0%; height: 100.0%;"><b>#9 Severity Rank</b> (Count Rank: #8)<br><b>Anantram thana Auraiya</b> (Auraiya)<br>Deaths (2011-13): <b>25</b> | Active site-years: 2<br>Severity (5*killed): 125 | Day: 84.8 | Night: 40.2</div>`)[0];
+                popup_4fec35382f66f2c821f67943080af902.setContent(html_ed7fad9083ed849eb8da3de93e5e66b3);
+            
+        
+
+        circle_marker_efab310abbd87595a124e722bf7184a0.bindPopup(popup_4fec35382f66f2c821f67943080af902)
+        ;
+
+        
+    
+    
+            circle_marker_efab310abbd87595a124e722bf7184a0.bindTooltip(
+                `<div>
+                     Sev #9: Anantram thana Auraiya (25 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48e1f5e3ac94bd7063a6f12a66946bbf = L.circleMarker(
+                [26.406562, 80.324038],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.260990336999411, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_2729f5db6f437a778c47be6da8794cc4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4e247f1452960bd80ad2029e92b9eecf = $(`<div id="html_4e247f1452960bd80ad2029e92b9eecf" style="width: 100.0%; height: 100.0%;"><b>#10 Severity Rank</b> (Count Rank: #10)<br><b>Nobasta Chauraha</b> (Kanpur Nagar)<br>Deaths (2011-13): <b>20</b> | Active site-years: 2<br>Severity (5*killed): 100 | Day: 67.8 | Night: 32.2</div>`)[0];
+                popup_2729f5db6f437a778c47be6da8794cc4.setContent(html_4e247f1452960bd80ad2029e92b9eecf);
+            
+        
+
+        circle_marker_48e1f5e3ac94bd7063a6f12a66946bbf.bindPopup(popup_2729f5db6f437a778c47be6da8794cc4)
+        ;
+
+        
+    
+    
+            circle_marker_48e1f5e3ac94bd7063a6f12a66946bbf.bindTooltip(
+                `<div>
+                     Sev #10: Nobasta Chauraha (20 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb7fc29dd02200844eb77cb1124fd8d5 = L.circleMarker(
+                [27.213286, 78.237112],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.047771785649584, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_d7ecb53fbcba57e6a2fbcf1d4c7b2a07 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_de62978171327e1ad808245c0207729b = $(`<div id="html_de62978171327e1ad808245c0207729b" style="width: 100.0%; height: 100.0%;"><b>#11 Severity Rank</b> (Count Rank: #7)<br><b>Tundala (1-1 km)</b> (Firozabad)<br>Deaths (2011-13): <b>13</b> | Active site-years: 3<br>Severity (5*killed): 65 | Day: 44.1 | Night: 20.9</div>`)[0];
+                popup_d7ecb53fbcba57e6a2fbcf1d4c7b2a07.setContent(html_de62978171327e1ad808245c0207729b);
+            
+        
+
+        circle_marker_bb7fc29dd02200844eb77cb1124fd8d5.bindPopup(popup_d7ecb53fbcba57e6a2fbcf1d4c7b2a07)
+        ;
+
+        
+    
+    
+            circle_marker_bb7fc29dd02200844eb77cb1124fd8d5.bindTooltip(
+                `<div>
+                     Sev #11: Tundala (1-1 km) (13 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0623b23d8aae0ec29f088e3fb48f482d = L.circleMarker(
+                [26.447639, 80.193427],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.849742261192855, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_7aee7f4761a67e5201777e00c7b0028f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4578052b380c8b713a7136f92aa374c5 = $(`<div id="html_4578052b380c8b713a7136f92aa374c5" style="width: 100.0%; height: 100.0%;"><b>#12 Severity Rank</b> (Count Rank: #13)<br><b>Bhoti chauraha</b> (Kanpur Nagar)<br>Deaths (2011-13): <b>12</b> | Active site-years: 1<br>Severity (5*killed): 60 | Day: 40.7 | Night: 19.3</div>`)[0];
+                popup_7aee7f4761a67e5201777e00c7b0028f.setContent(html_4578052b380c8b713a7136f92aa374c5);
+            
+        
+
+        circle_marker_0623b23d8aae0ec29f088e3fb48f482d.bindPopup(popup_7aee7f4761a67e5201777e00c7b0028f)
+        ;
+
+        
+    
+    
+            circle_marker_0623b23d8aae0ec29f088e3fb48f482d.bindTooltip(
+                `<div>
+                     Sev #12: Bhoti chauraha (12 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50cefe7fde9a6d40b093b7ba612c3922 = L.circleMarker(
+                [27.211737, 77.967631],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.849742261192855, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_73b5384830de9756ff1a4198af382ef3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eb700413c11ed83bb24be6a22ea3c3c1 = $(`<div id="html_eb700413c11ed83bb24be6a22ea3c3c1" style="width: 100.0%; height: 100.0%;"><b>#13 Severity Rank</b> (Count Rank: #16)<br><b>Gurudwara</b> (Agra)<br>Deaths (2011-13): <b>12</b> | Active site-years: 1<br>Severity (5*killed): 60 | Day: 40.7 | Night: 19.3</div>`)[0];
+                popup_73b5384830de9756ff1a4198af382ef3.setContent(html_eb700413c11ed83bb24be6a22ea3c3c1);
+            
+        
+
+        circle_marker_50cefe7fde9a6d40b093b7ba612c3922.bindPopup(popup_73b5384830de9756ff1a4198af382ef3)
+        ;
+
+        
+    
+    
+            circle_marker_50cefe7fde9a6d40b093b7ba612c3922.bindTooltip(
+                `<div>
+                     Sev #13: Gurudwara (12 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c760622e0978e1f94880f2052e3d5996 = L.circleMarker(
+                [27.236562, 78.194328],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.849742261192855, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_7afdc79489a60c76b73aeeb4299dd625 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_305dbc6d0391f1872ed55eea30f07b4f = $(`<div id="html_305dbc6d0391f1872ed55eea30f07b4f" style="width: 100.0%; height: 100.0%;"><b>#14 Severity Rank</b> (Count Rank: #12)<br><b>Barahan Tiraha</b> (Agra)<br>Deaths (2011-13): <b>12</b> | Active site-years: 1<br>Severity (5*killed): 60 | Day: 40.7 | Night: 19.3</div>`)[0];
+                popup_7afdc79489a60c76b73aeeb4299dd625.setContent(html_305dbc6d0391f1872ed55eea30f07b4f);
+            
+        
+
+        circle_marker_c760622e0978e1f94880f2052e3d5996.bindPopup(popup_7afdc79489a60c76b73aeeb4299dd625)
+        ;
+
+        
+    
+    
+            circle_marker_c760622e0978e1f94880f2052e3d5996.bindTooltip(
+                `<div>
+                     Sev #14: Barahan Tiraha (12 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1bffce4233edb08c16b1f0a1ce67f3c4 = L.circleMarker(
+                [26.434313, 80.286922],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.643274706497559, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_c41eee4fbd9de6fbc7e9f136a5acf012 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5cfc5556724aac686ac620dbe1874e75 = $(`<div id="html_5cfc5556724aac686ac620dbe1874e75" style="width: 100.0%; height: 100.0%;"><b>#15 Severity Rank</b> (Count Rank: #17)<br><b>Kargil petrol pump</b> (Kanpur Nagar)<br>Deaths (2011-13): <b>11</b> | Active site-years: 1<br>Severity (5*killed): 55 | Day: 37.3 | Night: 17.7</div>`)[0];
+                popup_c41eee4fbd9de6fbc7e9f136a5acf012.setContent(html_5cfc5556724aac686ac620dbe1874e75);
+            
+        
+
+        circle_marker_1bffce4233edb08c16b1f0a1ce67f3c4.bindPopup(popup_c41eee4fbd9de6fbc7e9f136a5acf012)
+        ;
+
+        
+    
+    
+            circle_marker_1bffce4233edb08c16b1f0a1ce67f3c4.bindTooltip(
+                `<div>
+                     Sev #15: Kargil petrol pump (11 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc299c3cb993de539a1d8144c3b1f1c0 = L.circleMarker(
+                [27.211613, 78.069266],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.643274706497559, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_1fa02b75942361daf7e05288a561c502 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1dae06a96a3134d7ba9fc7f6d314567f = $(`<div id="html_1dae06a96a3134d7ba9fc7f6d314567f" style="width: 100.0%; height: 100.0%;"><b>#16 Severity Rank</b> (Count Rank: #19)<br><b>Sahadra chungi</b> (Agra)<br>Deaths (2011-13): <b>11</b> | Active site-years: 1<br>Severity (5*killed): 55 | Day: 37.3 | Night: 17.7</div>`)[0];
+                popup_1fa02b75942361daf7e05288a561c502.setContent(html_1dae06a96a3134d7ba9fc7f6d314567f);
+            
+        
+
+        circle_marker_dc299c3cb993de539a1d8144c3b1f1c0.bindPopup(popup_1fa02b75942361daf7e05288a561c502)
+        ;
+
+        
+    
+    
+            circle_marker_dc299c3cb993de539a1d8144c3b1f1c0.bindTooltip(
+                `<div>
+                     Sev #16: Sahadra chungi (11 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b8ee0a213287cceeab89561c63c186e = L.circleMarker(
+                [26.417238, 80.326359],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.42718872423573, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_c719590aad12a8e46a40fbee54d1e082 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5555c9bd6a3effa038ea13675bc60055 = $(`<div id="html_5555c9bd6a3effa038ea13675bc60055" style="width: 100.0%; height: 100.0%;"><b>#17 Severity Rank</b> (Count Rank: #20)<br><b>Yashodanagar chauraha</b> (Kanpur Nagar)<br>Deaths (2011-13): <b>10</b> | Active site-years: 1<br>Severity (5*killed): 50 | Day: 33.9 | Night: 16.1</div>`)[0];
+                popup_c719590aad12a8e46a40fbee54d1e082.setContent(html_5555c9bd6a3effa038ea13675bc60055);
+            
+        
+
+        circle_marker_7b8ee0a213287cceeab89561c63c186e.bindPopup(popup_c719590aad12a8e46a40fbee54d1e082)
+        ;
+
+        
+    
+    
+            circle_marker_7b8ee0a213287cceeab89561c63c186e.bindTooltip(
+                `<div>
+                     Sev #17: Yashodanagar chauraha (10 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_457df2b80447e28d00a61de25d98e0a8 = L.circleMarker(
+                [26.455187, 79.513047],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.42718872423573, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_3c1efdafda4d24babb147abfb652ec29 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e5f1d7c4808454f34ce786dc1eeca13d = $(`<div id="html_e5f1d7c4808454f34ce786dc1eeca13d" style="width: 100.0%; height: 100.0%;"><b>#18 Severity Rank</b> (Count Rank: #15)<br><b>Dayalpur Auraya</b> (Auraiya)<br>Deaths (2011-13): <b>10</b> | Active site-years: 1<br>Severity (5*killed): 50 | Day: 33.9 | Night: 16.1</div>`)[0];
+                popup_3c1efdafda4d24babb147abfb652ec29.setContent(html_e5f1d7c4808454f34ce786dc1eeca13d);
+            
+        
+
+        circle_marker_457df2b80447e28d00a61de25d98e0a8.bindPopup(popup_3c1efdafda4d24babb147abfb652ec29)
+        ;
+
+        
+    
+    
+            circle_marker_457df2b80447e28d00a61de25d98e0a8.bindTooltip(
+                `<div>
+                     Sev #18: Dayalpur Auraya (10 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b92d4c3cbb3ca613a6547753d203e194 = L.circleMarker(
+                [27.21507, 78.090148],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.42718872423573, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_9ecd5109bc6ff5e650e8db49b7aa6837 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_dabb47f59202c6742b865886fb559cb2 = $(`<div id="html_dabb47f59202c6742b865886fb559cb2" style="width: 100.0%; height: 100.0%;"><b>#19 Severity Rank</b> (Count Rank: #14)<br><b>Chaleshar</b> (Agra)<br>Deaths (2011-13): <b>10</b> | Active site-years: 1<br>Severity (5*killed): 50 | Day: 33.9 | Night: 16.1</div>`)[0];
+                popup_9ecd5109bc6ff5e650e8db49b7aa6837.setContent(html_dabb47f59202c6742b865886fb559cb2);
+            
+        
+
+        circle_marker_b92d4c3cbb3ca613a6547753d203e194.bindPopup(popup_9ecd5109bc6ff5e650e8db49b7aa6837)
+        ;
+
+        
+    
+    
+            circle_marker_b92d4c3cbb3ca613a6547753d203e194.bindTooltip(
+                `<div>
+                     Sev #19: Chaleshar (10 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71d8f0bbba1e00c597fd07f6044981cd = L.circleMarker(
+                [27.223021, 78.130919],
+                {"bubblingMouseEvents": true, "color": "#eab308", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eab308", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.42718872423573, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2969f29d1d48198fd7e5293fb5041609);
+        
+    
+        var popup_a19cb5597622dba6b0a0cb13e4f9df5c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_59dafa2b4f4e65d41aedf0cc40d4e7d9 = $(`<div id="html_59dafa2b4f4e65d41aedf0cc40d4e7d9" style="width: 100.0%; height: 100.0%;"><b>#20 Severity Rank</b> (Count Rank: #18)<br><b>Kuberpur</b> (Agra)<br>Deaths (2011-13): <b>10</b> | Active site-years: 1<br>Severity (5*killed): 50 | Day: 33.9 | Night: 16.1</div>`)[0];
+                popup_a19cb5597622dba6b0a0cb13e4f9df5c.setContent(html_59dafa2b4f4e65d41aedf0cc40d4e7d9);
+            
+        
+
+        circle_marker_71d8f0bbba1e00c597fd07f6044981cd.bindPopup(popup_a19cb5597622dba6b0a0cb13e4f9df5c)
+        ;
+
+        
+    
+    
+            circle_marker_71d8f0bbba1e00c597fd07f6044981cd.bindTooltip(
+                `<div>
+                     Sev #20: Kuberpur (10 killed)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2969f29d1d48198fd7e5293fb5041609.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var feature_group_41e0314483f3913b5659a7d588d304e1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_45ffa2041f7fe43c0d32231ad1566a7b = L.circleMarker(
+                [26.555156, 79.3171705],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_45ffa2041f7fe43c0d32231ad1566a7b.bindTooltip(
+                `<div>
+                     Count #1 (Sev #1): Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms) (4 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_955eb9ade155a73c2db1b28d8e4062fe = L.circleMarker(
+                [26.455388, 79.506172],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_955eb9ade155a73c2db1b28d8e4062fe.bindTooltip(
+                `<div>
+                     Count #3 (Sev #2): Khanpur Chauraha (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36d902f58baca8ffde63e6ef5d0536c3 = L.circleMarker(
+                [26.520941, 79.380718],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_36d902f58baca8ffde63e6ef5d0536c3.bindTooltip(
+                `<div>
+                     Count #4 (Sev #3): Muradganj thana ajitmal (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11ce1be6ca10da569c10deaa55745248 = L.circleMarker(
+                [26.411502, 80.386751],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_11ce1be6ca10da569c10deaa55745248.bindTooltip(
+                `<div>
+                     Count #5 (Sev #4): Ramadevi Crossing (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_379c9859fa7686d7873d47e7d571ede7 = L.circleMarker(
+                [26.463513, 79.498703],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_379c9859fa7686d7873d47e7d571ede7.bindTooltip(
+                `<div>
+                     Count #2 (Sev #5): Jallon (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19dd336521b1d98e5edb07ac688b6791 = L.circleMarker(
+                [26.566389, 79.401111],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_19dd336521b1d98e5edb07ac688b6791.bindTooltip(
+                `<div>
+                     Count #11 (Sev #6): Pratappur thana Ajitmal (2 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bcbc31ee4ca0190c8a05f5f817335c4 = L.circleMarker(
+                [27.21273, 77.950149],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_0bcbc31ee4ca0190c8a05f5f817335c4.bindTooltip(
+                `<div>
+                     Count #6 (Sev #7): Sabzimandi (500 m) (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc21805210a86ffcd2c432c4dbe04671 = L.circleMarker(
+                [26.592937, 79.236761],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_fc21805210a86ffcd2c432c4dbe04671.bindTooltip(
+                `<div>
+                     Count #9 (Sev #8): Lalpur thana Ajitmal (2 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6df2da90c65ce7b3820de44e014f93fc = L.circleMarker(
+                [26.594931, 79.268034],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_6df2da90c65ce7b3820de44e014f93fc.bindTooltip(
+                `<div>
+                     Count #8 (Sev #9): Anantram thana Auraiya (2 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c33335e382b13d907997d3edcece7555 = L.circleMarker(
+                [26.406562, 80.324038],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_c33335e382b13d907997d3edcece7555.bindTooltip(
+                `<div>
+                     Count #10 (Sev #10): Nobasta Chauraha (2 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3778019c7005ac8269f2fc96d16ffd01 = L.circleMarker(
+                [27.213286, 78.237112],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_3778019c7005ac8269f2fc96d16ffd01.bindTooltip(
+                `<div>
+                     Count #7 (Sev #11): Tundala (1-1 km) (3 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa0bafbe7ed2731ed445ba9081547cf5 = L.circleMarker(
+                [26.447639, 80.193427],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_aa0bafbe7ed2731ed445ba9081547cf5.bindTooltip(
+                `<div>
+                     Count #13 (Sev #12): Bhoti chauraha (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d10008c3905794a166ed3f3bf79cba5 = L.circleMarker(
+                [27.211737, 77.967631],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_2d10008c3905794a166ed3f3bf79cba5.bindTooltip(
+                `<div>
+                     Count #16 (Sev #13): Gurudwara (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1785426d16255e3e07517fc1cd4ebfdf = L.circleMarker(
+                [27.236562, 78.194328],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_1785426d16255e3e07517fc1cd4ebfdf.bindTooltip(
+                `<div>
+                     Count #12 (Sev #14): Barahan Tiraha (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4624610adb6d747078eb78097685fcbb = L.circleMarker(
+                [26.434313, 80.286922],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_4624610adb6d747078eb78097685fcbb.bindTooltip(
+                `<div>
+                     Count #17 (Sev #15): Kargil petrol pump (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de740520eb2506f1aaf1a4b0a1bb573d = L.circleMarker(
+                [27.211613, 78.069266],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_de740520eb2506f1aaf1a4b0a1bb573d.bindTooltip(
+                `<div>
+                     Count #19 (Sev #16): Sahadra chungi (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fef70ff48dd47944bc4c2eba40c076ab = L.circleMarker(
+                [26.417238, 80.326359],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_fef70ff48dd47944bc4c2eba40c076ab.bindTooltip(
+                `<div>
+                     Count #20 (Sev #17): Yashodanagar chauraha (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59ae573a5cbcf3bc07f9c866da8477a1 = L.circleMarker(
+                [26.455187, 79.513047],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_59ae573a5cbcf3bc07f9c866da8477a1.bindTooltip(
+                `<div>
+                     Count #15 (Sev #18): Dayalpur Auraya (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4ea8b1b509141ee5903e76f6193209a = L.circleMarker(
+                [27.21507, 78.090148],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_b4ea8b1b509141ee5903e76f6193209a.bindTooltip(
+                `<div>
+                     Count #14 (Sev #19): Chaleshar (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8cf1448327f4e86d3f13e3f4b808173 = L.circleMarker(
+                [27.223021, 78.130919],
+                {"bubblingMouseEvents": true, "color": "#7c3aed", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7c3aed", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41e0314483f3913b5659a7d588d304e1);
+        
+    
+            circle_marker_a8cf1448327f4e86d3f13e3f4b808173.bindTooltip(
+                `<div>
+                     Count #18 (Sev #20): Kuberpur (1 site-yrs)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_45fe87523278fba16b9aebd2e3bed4f3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_32b3fc847abf2f654eca42fb685a4071 = L.marker(
+                [27.218247, 78.272821],
+                {
+}
+            ).addTo(feature_group_45fe87523278fba16b9aebd2e3bed4f3);
+        
+    
+            var icon_8c8d1a622a943c59a749d35efaa4e23a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dcd580666f7a25425b3ad1031e753bf0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_18b51d26e4f236a80953140192ec6b76 = $(`<div id="html_18b51d26e4f236a80953140192ec6b76" style="width: 100.0%; height: 100.0%;"><b>Current Base:</b> Tundla Toll Plaza (NHAI toll plaza)<br>District: Firozabad<br>Chainage Km 224.950; 10 lanes; Concessionaire M/s AE Tollways Pvt Ltd (PIU-Agra); Car single Rs 115 (FY 2026-27). Distinct from Gurau (Semra</div>`)[0];
+                popup_dcd580666f7a25425b3ad1031e753bf0.setContent(html_18b51d26e4f236a80953140192ec6b76);
+            
+        
+
+        marker_32b3fc847abf2f654eca42fb685a4071.bindPopup(popup_dcd580666f7a25425b3ad1031e753bf0)
+        ;
+
+        
+    
+    
+            marker_32b3fc847abf2f654eca42fb685a4071.bindTooltip(
+                `<div>
+                     Current Base: Tundla Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_32b3fc847abf2f654eca42fb685a4071.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_32b3fc847abf2f654eca42fb685a4071.setIcon(icon_8c8d1a622a943c59a749d35efaa4e23a);
+            
+    
+            var marker_4bbe44d70a07f385f27412d03a6c74ff = L.marker(
+                [26.996524, 78.777334],
+                {
+}
+            ).addTo(feature_group_45fe87523278fba16b9aebd2e3bed4f3);
+        
+    
+            var icon_602f2d981b49765d96ddd27aab3194a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d870cd0ec3f99f8878b532a85280a77f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0d46d2d966fb7e0bb4ebee7591caa27 = $(`<div id="html_c0d46d2d966fb7e0bb4ebee7591caa27" style="width: 100.0%; height: 100.0%;"><b>Current Base:</b> Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza)<br>District: Firozabad<br>Chainage Km 285.000; 10 lanes; Concessionaire M/s AE Tollways Pvt Ltd (PIU-Agra); Car single Rs 125 (FY 2026-27). Near Ukhrend/Gurai/Semra A</div>`)[0];
+                popup_d870cd0ec3f99f8878b532a85280a77f.setContent(html_c0d46d2d966fb7e0bb4ebee7591caa27);
+            
+        
+
+        marker_4bbe44d70a07f385f27412d03a6c74ff.bindPopup(popup_d870cd0ec3f99f8878b532a85280a77f)
+        ;
+
+        
+    
+    
+            marker_4bbe44d70a07f385f27412d03a6c74ff.bindTooltip(
+                `<div>
+                     Current Base: Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4bbe44d70a07f385f27412d03a6c74ff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4bbe44d70a07f385f27412d03a6c74ff.setIcon(icon_602f2d981b49765d96ddd27aab3194a2);
+            
+    
+            var marker_7b921a8a5579ee8943dc3a46da7f09df = L.marker(
+                [26.594931, 79.268034],
+                {
+}
+            ).addTo(feature_group_45fe87523278fba16b9aebd2e3bed4f3);
+        
+    
+            var icon_02f036ca520b55f7aacd909cb24a924b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e9a9027a8b05748ddc200ed0fcb2710 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cbe6b82d78b547286ad5890c17468ab9 = $(`<div id="html_cbe6b82d78b547286ad5890c17468ab9" style="width: 100.0%; height: 100.0%;"><b>Current Base:</b> Anantram Toll Plaza (NHAI toll plaza)<br>District: Auraiya<br>Chainage Km 353.000 (older ADB SDDR lists Km 353.900); 24 lanes; Concessionaire M/s Etawah Chakeri Kanpur Highway Pvt Ltd (PIU-Kanpur); Car </div>`)[0];
+                popup_6e9a9027a8b05748ddc200ed0fcb2710.setContent(html_cbe6b82d78b547286ad5890c17468ab9);
+            
+        
+
+        marker_7b921a8a5579ee8943dc3a46da7f09df.bindPopup(popup_6e9a9027a8b05748ddc200ed0fcb2710)
+        ;
+
+        
+    
+    
+            marker_7b921a8a5579ee8943dc3a46da7f09df.bindTooltip(
+                `<div>
+                     Current Base: Anantram Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7b921a8a5579ee8943dc3a46da7f09df.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7b921a8a5579ee8943dc3a46da7f09df.setIcon(icon_02f036ca520b55f7aacd909cb24a924b);
+            
+    
+            var marker_45a13addbeb82bc5e2ce0af49a47f07c = L.marker(
+                [26.385421, 80.018945],
+                {
+}
+            ).addTo(feature_group_45fe87523278fba16b9aebd2e3bed4f3);
+        
+    
+            var icon_1b288f0af2fd5f1c4b577dbaa8eb2867 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_130d29ae98b3994c8811eb8092d0b079 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_520e1fd716b69c9b96c773156962a0fb = $(`<div id="html_520e1fd716b69c9b96c773156962a0fb" style="width: 100.0%; height: 100.0%;"><b>Current Base:</b> Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza)<br>District: Kanpur Dehat<br>Chainage Km 438.000 (DataIs.info UP list) / Km 438.300 (Lok Sabha Annex Nov 2024); FASTag active, Car single Rs 190. Distinct from Bara Toll</div>`)[0];
+                popup_130d29ae98b3994c8811eb8092d0b079.setContent(html_520e1fd716b69c9b96c773156962a0fb);
+            
+        
+
+        marker_45a13addbeb82bc5e2ce0af49a47f07c.bindPopup(popup_130d29ae98b3994c8811eb8092d0b079)
+        ;
+
+        
+    
+    
+            marker_45a13addbeb82bc5e2ce0af49a47f07c.bindTooltip(
+                `<div>
+                     Current Base: Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_45a13addbeb82bc5e2ce0af49a47f07c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_45a13addbeb82bc5e2ce0af49a47f07c.setIcon(icon_1b288f0af2fd5f1c4b577dbaa8eb2867);
+            
+    
+            feature_group_45fe87523278fba16b9aebd2e3bed4f3.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var feature_group_38e1188d14fb135327bbb8b47d503e0e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_11be2c151a97f11863458e7766634fd6 = L.marker(
+                [27.188088, 78.001578],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_7d3aa296298f9cb961417327e276a0a9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1f8a4e6fd044b0d2c81141a28cb2d664 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_18d2fc84cb74ddf5ccb1d74458c89f8f = $(`<div id="html_18d2fc84cb74ddf5ccb1d74458c89f8f" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> SN Medical College, Agra (Emergency / Trauma Centre)<br>District: Agra | Level II</div>`)[0];
+                popup_1f8a4e6fd044b0d2c81141a28cb2d664.setContent(html_18d2fc84cb74ddf5ccb1d74458c89f8f);
+            
+        
+
+        marker_11be2c151a97f11863458e7766634fd6.bindPopup(popup_1f8a4e6fd044b0d2c81141a28cb2d664)
+        ;
+
+        
+    
+    
+            marker_11be2c151a97f11863458e7766634fd6.bindTooltip(
+                `<div>
+                     Trauma Centre: SN Medical College, Agra (Emergency / Trauma Centre) (Level II)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_11be2c151a97f11863458e7766634fd6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_11be2c151a97f11863458e7766634fd6.setIcon(icon_7d3aa296298f9cb961417327e276a0a9);
+            
+    
+            var marker_ee78f91a47aa8422e6f23f1737c841f2 = L.marker(
+                [27.158288, 78.389547],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_0d0298918e560dbd3abca0f9e6b0dc61 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_636d52511e4dfeaf47f569d257f55fb4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8219e06a2d99a119cf20612f5dadd7e = $(`<div id="html_b8219e06a2d99a119cf20612f5dadd7e" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> Autonomous State Medical College (ASMC) & S.N.M. District Hospital, Firozabad (Trauma Centre)<br>District: Firozabad | Level unspecified</div>`)[0];
+                popup_636d52511e4dfeaf47f569d257f55fb4.setContent(html_b8219e06a2d99a119cf20612f5dadd7e);
+            
+        
+
+        marker_ee78f91a47aa8422e6f23f1737c841f2.bindPopup(popup_636d52511e4dfeaf47f569d257f55fb4)
+        ;
+
+        
+    
+    
+            marker_ee78f91a47aa8422e6f23f1737c841f2.bindTooltip(
+                `<div>
+                     Trauma Centre: Autonomous State Medical College (ASMC) & S.N.M. District Hospital, Firozabad (Trauma Centre) (Level unspecified)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ee78f91a47aa8422e6f23f1737c841f2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ee78f91a47aa8422e6f23f1737c841f2.setIcon(icon_0d0298918e560dbd3abca0f9e6b0dc61);
+            
+    
+            var marker_3d9498dcc90d2c7a4d9854e3cff45d73 = L.marker(
+                [26.787438, 79.00613],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_a51b9f4dfa041166935525e7165ae615 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c4a0462727b60f7c2450a0dfe34caf37 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d50e53442b01ff2aa440154a9090024a = $(`<div id="html_d50e53442b01ff2aa440154a9090024a" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> Dr. Bhimrao Ambedkar (Shri B.A.) District Hospital, Etawah<br>District: Etawah | Level III</div>`)[0];
+                popup_c4a0462727b60f7c2450a0dfe34caf37.setContent(html_d50e53442b01ff2aa440154a9090024a);
+            
+        
+
+        marker_3d9498dcc90d2c7a4d9854e3cff45d73.bindPopup(popup_c4a0462727b60f7c2450a0dfe34caf37)
+        ;
+
+        
+    
+    
+            marker_3d9498dcc90d2c7a4d9854e3cff45d73.bindTooltip(
+                `<div>
+                     Trauma Centre: Dr. Bhimrao Ambedkar (Shri B.A.) District Hospital, Etawah (Level III)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3d9498dcc90d2c7a4d9854e3cff45d73.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3d9498dcc90d2c7a4d9854e3cff45d73.setIcon(icon_a51b9f4dfa041166935525e7165ae615);
+            
+    
+            var marker_0d360dadd6bac131ea7962749dc5fd97 = L.marker(
+                [26.963131, 78.964613],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_e24bdb051bf17c4dfb5b79a0ce81108c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_80f0a9d8631353ed2559ed2064b7e019 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9f0940791767105525e16d2cc66ec39 = $(`<div id="html_d9f0940791767105525e16d2cc66ec39" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> Uttar Pradesh University of Medical Sciences (UPUMS) Trauma Centre, Saifai<br>District: Etawah | Level unspecified</div>`)[0];
+                popup_80f0a9d8631353ed2559ed2064b7e019.setContent(html_d9f0940791767105525e16d2cc66ec39);
+            
+        
+
+        marker_0d360dadd6bac131ea7962749dc5fd97.bindPopup(popup_80f0a9d8631353ed2559ed2064b7e019)
+        ;
+
+        
+    
+    
+            marker_0d360dadd6bac131ea7962749dc5fd97.bindTooltip(
+                `<div>
+                     Trauma Centre: Uttar Pradesh University of Medical Sciences (UPUMS) Trauma Centre, Saifai (Level unspecified)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0d360dadd6bac131ea7962749dc5fd97.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d360dadd6bac131ea7962749dc5fd97.setIcon(icon_e24bdb051bf17c4dfb5b79a0ce81108c);
+            
+    
+            var marker_75967d229615d4baad8fcf2298a12ce8 = L.marker(
+                [26.372262, 79.954266],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_97fe2fddac44b5e01538bf9b4cb129b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df0dc0ddaa9a2ba654e3849ae3ba95bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f6dac5a753916daac63374325666d48 = $(`<div id="html_1f6dac5a753916daac63374325666d48" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> Combined District Hospital / District Male Hospital Akbarpur (Mati), Kanpur Dehat (Trauma Centre)<br>District: Kanpur Dehat | Level unspecified</div>`)[0];
+                popup_df0dc0ddaa9a2ba654e3849ae3ba95bf.setContent(html_1f6dac5a753916daac63374325666d48);
+            
+        
+
+        marker_75967d229615d4baad8fcf2298a12ce8.bindPopup(popup_df0dc0ddaa9a2ba654e3849ae3ba95bf)
+        ;
+
+        
+    
+    
+            marker_75967d229615d4baad8fcf2298a12ce8.bindTooltip(
+                `<div>
+                     Trauma Centre: Combined District Hospital / District Male Hospital Akbarpur (Mati), Kanpur Dehat (Trauma Centre) (Level unspecified)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_75967d229615d4baad8fcf2298a12ce8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_75967d229615d4baad8fcf2298a12ce8.setIcon(icon_97fe2fddac44b5e01538bf9b4cb129b0);
+            
+    
+            var marker_7a47ea32b2f3616353ef797df209c603 = L.marker(
+                [26.479239, 80.311743],
+                {
+}
+            ).addTo(feature_group_38e1188d14fb135327bbb8b47d503e0e);
+        
+    
+            var icon_23168b3060da8d2185390e417aded811 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ff13b5d4f4a378600577e869d257d1b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_801d229fb0dbb73c7128eda71ed5f9a1 = $(`<div id="html_801d229fb0dbb73c7128eda71ed5f9a1" style="width: 100.0%; height: 100.0%;"><b>Trauma Centre:</b> LLR Hospital (Hallett Hospital) & GSVM Medical College, Kanpur<br>District: Kanpur Nagar | Level II</div>`)[0];
+                popup_ff13b5d4f4a378600577e869d257d1b0.setContent(html_801d229fb0dbb73c7128eda71ed5f9a1);
+            
+        
+
+        marker_7a47ea32b2f3616353ef797df209c603.bindPopup(popup_ff13b5d4f4a378600577e869d257d1b0)
+        ;
+
+        
+    
+    
+            marker_7a47ea32b2f3616353ef797df209c603.bindTooltip(
+                `<div>
+                     Trauma Centre: LLR Hospital (Hallett Hospital) & GSVM Medical College, Kanpur (Level II)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7a47ea32b2f3616353ef797df209c603.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7a47ea32b2f3616353ef797df209c603.setIcon(icon_23168b3060da8d2185390e417aded811);
+            
+    
+            feature_group_38e1188d14fb135327bbb8b47d503e0e.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var feature_group_90b8a5f29955efa7650a9e5a56359b53 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_8fcf3c3a1b792ad5a8347ef98fda2fc4 = L.marker(
+                [26.9021, 78.8823],
+                {
+}
+            ).addTo(feature_group_90b8a5f29955efa7650a9e5a56359b53);
+        
+    
+            var icon_c87fdffe8231b6585bc74456f4c28bdf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "wrench",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ab089b3d6767d9fbba2738935cd18eec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f50e44c55694336c4afb6095d87b8d13 = $(`<div id="html_f50e44c55694336c4afb6095d87b8d13" style="width: 100.0%; height: 100.0%;"><b>2026 Active NHAI Project:</b> Kursena (Etawah)<br>VUP + capacity augmentation awarded Mar 2026 (no death count in MIS)</div>`)[0];
+                popup_ab089b3d6767d9fbba2738935cd18eec.setContent(html_f50e44c55694336c4afb6095d87b8d13);
+            
+        
+
+        marker_8fcf3c3a1b792ad5a8347ef98fda2fc4.bindPopup(popup_ab089b3d6767d9fbba2738935cd18eec)
+        ;
+
+        
+    
+    
+            marker_8fcf3c3a1b792ad5a8347ef98fda2fc4.bindTooltip(
+                `<div>
+                     2026 NHAI VUP: Kursena, Etawah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8fcf3c3a1b792ad5a8347ef98fda2fc4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8fcf3c3a1b792ad5a8347ef98fda2fc4.setIcon(icon_c87fdffe8231b6585bc74456f4c28bdf);
+            
+    
+            feature_group_90b8a5f29955efa7650a9e5a56359b53.addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+        
+    
+            var layer_control_85f8465b32bcc61ff8f50a38c7436b49_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_51d5b1818040a5fc853f7c2ce7bfe883,
+                },
+                overlays :  {
+                    "NH-19 Corridor (Agra-Kanpur)" : feature_group_e4aae73dc95edd9e7927f5ceb753a7ac,
+                    "Hotspots: Severity-Ranked (Fatalities)" : feature_group_2969f29d1d48198fd7e5293fb5041609,
+                    "Hotspots: Count-Ranked (Site-Years)" : feature_group_41e0314483f3913b5659a7d588d304e1,
+                    "Current NHAI Toll-Plaza Bases (4)" : feature_group_45fe87523278fba16b9aebd2e3bed4f3,
+                    "Official Trauma Centres (6)" : feature_group_38e1188d14fb135327bbb8b47d503e0e,
+                    "Active 2026 NHAI Project (Kursena VUP)" : feature_group_90b8a5f29955efa7650a9e5a56359b53,
+                },
+            };
+            let layer_control_85f8465b32bcc61ff8f50a38c7436b49 = L.control.layers(
+                layer_control_85f8465b32bcc61ff8f50a38c7436b49_layers.base_layers,
+                layer_control_85f8465b32bcc61ff8f50a38c7436b49_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0208b2071b1c4022cc697f72a8eeacb8);
+
+        
+</script>
+</html>

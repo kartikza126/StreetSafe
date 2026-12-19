@@ -1,0 +1,5 @@
+band_scheme,time_band,hours,up_share_pct,risk_per_hour_pct,source
+prompt_8pm_5am,Night (20:00-05:00),9,32.2,3.58,"up_time_of_day_2023.csv (MoRTH 2023 UP 3-hr bands, proportional split on boundary bins)"
+prompt_8pm_5am,Day (05:00-20:00),15,67.8,4.52,"up_time_of_day_2023.csv (MoRTH 2023 UP 3-hr bands, proportional split on boundary bins)"
+morth_6pm_6am,Night/Evening (18:00-06:00),12,46.87,3.91,"up_time_of_day_2023.csv (exact MoRTH 3-hr bins, no interpolation)"
+morth_6pm_6am,Daylight (06:00-18:00),12,53.13,4.43,"up_time_of_day_2023.csv (exact MoRTH 3-hr bins, no interpolation)"

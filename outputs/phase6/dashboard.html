@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StreetSafe — NH-19 Ambulance Coverage Planner (Agra–Kanpur)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --navy: #0F1A2B;
+    --navy-soft: #1B2A42;
+    --cream: #F6F3EC;
+    --card: #FFFFFF;
+    --amber: #E89B0C;
+    --teal: #1E8E7E;
+    --crimson: #C93B2B;
+    --slate: #526074;
+    --border: #E2DDD3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 36px 24px 28px;
+    border-bottom: 4px solid var(--amber);
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+  .hero p { color: #CBD5E1; max-width: 820px; font-size: 15px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #E2E8F0;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 44px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(15,26,43,0.04);
+  }
+  .kpi.teal { border-top-color: var(--teal); }
+  .kpi.crimson { border-top-color: var(--crimson); }
+  .kpi-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+    text-transform: uppercase; color: var(--slate); margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--navy);
+  }
+  .kpi.teal .kpi-val { color: var(--teal); }
+  .kpi.crimson .kpi-val { color: var(--crimson); }
+  .kpi-sub { font-size: 12.5px; color: var(--slate); margin-top: 5px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15,26,43,0.04);
+  }
+  .panel h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    margin-bottom: 4px;
+    color: var(--navy);
+  }
+  .panel-sub { font-size: 13px; color: var(--slate); margin-bottom: 14px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-label { font-size: 12px; font-weight: 700; color: var(--slate); margin-right: 4px; }
+  .btn {
+    appearance: none;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--navy); }
+  .btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.teal.active { background: var(--teal); border-color: var(--teal); }
+  #map { width: 100%; height: 460px; border-radius: 10px; border: 1px solid var(--border); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12.5px; color: var(--slate); }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #ECE8DF; }
+  th { background: #F8F6F1; color: var(--slate); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tr.hl { background: #F0FAF8; font-weight: 600; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .pill-yes { background: #DCFCE7; color: #166534; }
+  .pill-no { background: #FEE2E2; color: #991B1B; }
+  .bar-row { display: grid; grid-template-columns: 95px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .bar-track { background: #EFECE5; height: 18px; border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--navy-soft); border-radius: 5px; }
+  .bar-fill.peak { background: var(--crimson); }
+  .limits {
+    background: #FFFBF2;
+    border: 1px solid #F3D9A4;
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .limits h3 { font-size: 15px; margin-bottom: 8px; color: var(--navy); }
+  .limits ul { padding-left: 18px; font-size: 13px; color: #334155; }
+  .limits li { margin-bottom: 5px; }
+  footer { text-align: center; font-size: 12px; color: var(--slate); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+  .legend-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #F8F6F1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .legend-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.7px; color: var(--navy); margin-bottom: 8px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px 16px;
+    font-size: 12.5px;
+    color: #1E293B;
+  }
+  .leg-row { display: flex; align-items: center; gap: 8px; }
+  .sym-line { width: 18px; height: 4px; background: #3B82F6; border-radius: 2px; flex-shrink: 0; }
+  .sym-ring-green {
+    width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(30,142,126,0.22); border: 2px solid #1E8E7E;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sym-ring-green::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #064E3B; }
+  .sym-ring-grey {
+    width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(100,116,139,0.18); border: 2px dashed #475569;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sym-ring-grey::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #475569; }
+  .map-index {
+    background: rgba(255,255,255,0.95);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    box-shadow: 0 2px 10px rgba(15,26,43,0.16);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #0F1A2B;
+    max-width: 250px;
+  }
+  .map-index-hdr {
+    font-weight: 800; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.6px; margin-bottom: 6px; color: #0F1A2B;
+    border-bottom: 1px solid #E2E8F0; padding-bottom: 4px;
+  }
+  .map-index .leg-row { margin-bottom: 4px; }
+  .map-index .leg-row:last-child { margin-bottom: 0; }
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Road Safety Hackathon 2027 · IIT Madras · Theme: Emergency Care that Saves Crash Victims</div>
+    <h1>StreetSafe — NH-19 Ambulance Coverage Planner</h1>
+    <p>Placing highway ambulances where crashes kill, not just where toll plazas stand. Covering Agra, Firozabad, Etawah, Auraiya, Kanpur Dehat, and Kanpur Nagar (Agra–Lucknow Expressway excluded).</p>
+    <div class="badge-row">
+      <span class="badge">593 Recorded Blackspot Deaths (21 MoRTH Sites, 2011–13)</span>
+      <span class="badge">Checked Against 2025 SaveLIFE Agra GPS Sites</span>
+      <span class="badge">2026 Trauma &amp; Fleet Audit Included</span>
+      <span class="badge">Every Number Traceable to a Repo File</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpi-grid">
+    <div class="kpi crimson">
+      <div class="kpi-label">Toll-Plaza-Only Baseline</div>
+      <div class="kpi-val" id="kpi-base">—</div>
+      <div class="kpi-sub" id="kpi-base-sub">—</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-label">StreetSafe Recommended Plan</div>
+      <div class="kpi-val" id="kpi-rec">—</div>
+      <div class="kpi-sub" id="kpi-rec-sub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Extra Coverage Gain</div>
+      <div class="kpi-val" id="kpi-gain">—</div>
+      <div class="kpi-sub" id="kpi-gain-sub">—</div>
+    </div>
+    <div class="kpi crimson">
+      <div class="kpi-label">Trauma Golden-Hour Gap (&gt;60m)</div>
+      <div class="kpi-val">15 / 20</div>
+      <div class="kpi-sub">537 of 593 deaths (90.6%) exceed 60 min to a listed trauma centre</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Interactive Corridor Map — Before vs. After Ambulance Placement</h2>
+    <div class="panel-sub">Compare the 4 NHAI toll plazas (current baseline) against StreetSafe's recommended ambulance posts (40 km/h straight-line × 1.3 approximation) and 2025 Agra speed-survey sites. Coverage here is reach, not lives saved.</div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Map Layer:</span>
+        <button class="btn active" onclick="setLayer('both', this)">Before + After Overlay</button>
+        <button class="btn" onclick="setLayer('before', this)">Before: Toll Plazas Only</button>
+        <button class="btn" onclick="setLayer('after', this)">After: StreetSafe Posts</button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Fleet (k):</span>
+        <button class="btn teal active" onclick="setK(4, this)">k = 4 (Relocate)</button>
+        <button class="btn teal" onclick="setK(5, this)">k = 5 (+1 Unit)</button>
+        <button class="btn teal" onclick="setK(6, this)">k = 6 (+2 Units)</button>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Target:</span>
+        <button class="btn" onclick="setTarget(15, this)">15 min</button>
+        <button class="btn active" onclick="setTarget(20, this)">20 min</button>
+        <button class="btn" onclick="setTarget(30, this)">30 min</button>
+      </div>
+    </div>
+
+    <div id="map"></div>
+    <div class="legend-box">
+      <div class="legend-title">Map Index — What Every Color &amp; Shape Means (Click Any Dot for Details)</div>
+      <div class="legend-grid">
+        <div class="leg-row"><span class="dot" style="background:#C93B2B; border:1.5px solid #991B1B; flex-shrink:0"></span><span><b>Red circle:</b> Fatal crash hotspot (bigger = more deaths)</span></div>
+        <div class="leg-row"><span class="sym-ring-green"></span><span><b>Green dot + ring:</b> StreetSafe recommended post &amp; reach</span></div>
+        <div class="leg-row"><span class="sym-ring-grey"></span><span><b>Grey dot + dashed ring:</b> Current NHAI toll plaza &amp; reach</span></div>
+        <div class="leg-row"><span class="dot" style="background:#E89B0C; border:1.5px solid #92400E; flex-shrink:0"></span><span><b>Amber dot:</b> 2025 Agra speed-survey check site (5 spots)</span></div>
+        <div class="leg-row"><span class="sym-line"></span><span><b>Blue line:</b> NH-19 Agra–Kanpur highway corridor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2 id="rec-table-title">Recommended Ambulance Posts (k = 4)</h2>
+      <div class="panel-sub">Picked step-by-step from 36 real spots (4 toll plazas, 12 hospitals within 15 km, 20 hotspot centres) for 20-min reach at 40 km/h.</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Station</th><th>District</th><th>Coords</th><th>Total Reached</th></tr></thead>
+          <tbody id="rec-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2025 Agra Check (SaveLIFE Foundation GPS Sites)</h2>
+      <div class="panel-sub">5 GPS-located NH-19 spot-speed survey sites (Jan 2025). No casualty counts — tests geographic reach only: <b>3 of 5</b> within 20 min of k=4 posts vs. <b>1 of 5</b> for toll plazas.</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Site (Agra NH-19)</th><th>Toll (min)</th><th>k=4 (min)</th><th>≤20m Toll</th><th>≤20m k=4</th></tr></thead>
+          <tbody id="sites2025-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2>2026 Trauma Centre Gap Scenarios</h2>
+      <div class="panel-sub">Cells &amp; deaths exceeding 60 min total time (toll-plaza dispatch + transport to trauma centre). Auraiya has 0 centrally sanctioned trauma centres (LS UQ 3373, Aug 2026) and a 6-bed state trauma centre at Bhagautipur operationalised Feb 2026 (no map pin found).</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>Cells &gt;60m</th><th>Deaths &gt;60m</th><th>Auraiya Transport</th></tr></thead>
+          <tbody id="trauma-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Uttar Pradesh Time-of-Day Shares (2022–2024)</h2>
+      <div class="panel-sub">State-level 3-hour crash shares (MoRTH Annexure 42, 2022–24 average; not NH-19-specific). Peak window: <b>18:00–21:00 (17.8%)</b>.</div>
+      <div id="tod-bars"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Past-to-Future Check (4 Ambulances, 40 km/h)</h2>
+    <div class="panel-sub">Built using only older years, then checked on later years. At 20 min: 2011 → 2012–13 jumps <b>34.26% → 78.47%</b> (+44.21 pp), and 2011–12 → 2013 jumps <b>40.34% → 84.66%</b> (+44.32 pp). StreetSafe and Crash-Count tie at 15 and 20 min because the MoRTH list only includes deadly blackspots; at 30 min on the 2011–12 → 2013 test they differ by one death (160 vs 161).</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Years Checked</th><th>Target</th><th>Plan</th><th>Later Deaths Reached</th><th>Share Reached</th></tr></thead>
+        <tbody id="bt-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="limits">
+    <h3>Honest Limits &amp; Scope Boundaries</h3>
+    <ul>
+      <li><b>2011–13 crash locations:</b> The 21 NH-19 blackspots (593 deaths) come from MoRTH's public 2011–13 list and were geocoded from place names; no public 2020–26 site-level crash dataset with timestamps or injuries exists (e-DAR/iRAD is login-restricted).</li>
+      <li><b>Toll-plaza baseline is an approximation:</b> Actual UP 108 / EMRI staging addresses are not public (district fleet counts only; see Cost and fleet below).</li>
+      <li><b>Model assumptions:</b> Travel times use straight-line × 1.3 / 40 km/h (ignoring live traffic and highway U-turns); coverage measures reach, not ambulance availability or lives saved; selected posts shift at 50 km/h and have not been site-surveyed.</li>
+      <li><b>No day/night staging:</b> Without timestamped NH-19 crash records, day and night placements cannot differ. The time-of-day chart is state-level context only; real e-DAR exports would enable hour-by-hour staging.</li>
+      <li><b>The headline is in-sample:</b> The 92% figure is computed on the same 20 cells the posts were chosen from, the optimiser is greedy (not guaranteed optimal), and the hold-out below is optimistic because the site list was chosen using all three years.</li>
+      <li><b>Cost and fleet:</b> The pilot relocates 2–4 existing units, so no new vehicles are assumed; staffing, fuel and post-site costs are not costed. UP NHM minutes list 108 units for Agra (35, Jan 2024), Firozabad (28 basic + 4 ALS, Jan 2025), Auraiya (19, Apr 2025) and Kanpur Dehat (24, Aug 2025); Etawah and Kanpur Nagar counts were not found.</li>
+    </ul>
+  </section>
+
+  <footer>
+    StreetSafe · NH-19 Agra–Kanpur Corridor · Road Safety Hackathon 2027 (IIT Madras) · Built by src/phase6_dashboard.py from the repository output files.
+  </footer>
+</main>
+
+<script>
+const DATA = {"corridor": [[27.2234, 77.9084], [27.2223, 77.9137], [27.2208, 77.9268], [27.2175, 77.9409], [27.2173, 77.9461], [27.2148, 77.9543], [27.2136, 77.9566], [27.2105, 77.9636], [27.2096, 77.9766], [27.2099, 77.9826], [27.2108, 77.9915], [27.2117, 78.0016], [27.211, 78.0045], [27.2085, 78.0202], [27.2077, 78.0257], [27.2064, 78.0314], [27.2044, 78.0371], [27.2033, 78.0396], [27.2026, 78.0416], [27.2088, 78.0557], [27.2102, 78.0585], [27.2159, 78.0755], [27.2169, 78.078], [27.2163, 78.0914], [27.2212, 78.1054], [27.2246, 78.1198], [27.2261, 78.1293], [27.2279, 78.1384], [27.2286, 78.1477], [27.2299, 78.1563], [27.2338, 78.1936], [27.232, 78.2164], [27.2316, 78.2225], [27.2312, 78.2242], [27.2305, 78.2256], [27.2272, 78.23], [27.2194, 78.2665], [27.2182, 78.2718], [27.2125, 78.2915], [27.2114, 78.2957], [27.1981, 78.3279], [27.1961, 78.334], [27.1919, 78.3441], [27.2061, 78.3868], [27.2053, 78.3969], [27.2018, 78.412], [27.2002, 78.4163], [27.1927, 78.4274], [27.1795, 78.4445], [27.1691, 78.4527], [27.1573, 78.4547], [27.1427, 78.4707], [27.1336, 78.4824], [27.1282, 78.4964], [27.1233, 78.5162], [27.122, 78.5237], [27.1226, 78.5301], [27.117, 78.5515], [27.1114, 78.5679], [27.1142, 78.5853], [27.1131, 78.5905], [27.1096, 78.5962], [27.1, 78.6087], [27.0926, 78.6139], [27.0803, 78.639], [27.067, 78.6662], [27.0697, 78.6793], [27.0719, 78.688], [27.0592, 78.7031], [27.0452, 78.715], [27.0312, 78.7253], [27.0236, 78.7369], [27.0084, 78.7604], [27.0053, 78.7686], [26.9997, 78.7719], [26.988, 78.7883], [26.9773, 78.8017], [26.9707, 78.8095], [26.9625, 78.8194], [26.9487, 78.8348], [26.9369, 78.8493], [26.9239, 78.8639], [26.9116, 78.8763], [26.9024, 78.8832], [26.8922, 78.8905], [26.8878, 78.8976], [26.8835, 78.9049], [26.8721, 78.9138], [26.865, 78.9201], [26.8523, 78.9323], [26.8388, 78.946], [26.8322, 78.9597], [26.8146, 78.9882], [26.8035, 79.0057], [26.798, 79.0149], [26.7924, 79.0307], [26.7894, 79.0364], [26.7851, 79.0386], [26.7704, 79.0424], [26.7639, 79.0454], [26.7598, 79.053], [26.7559, 79.0626], [26.7496, 79.0796], [26.7454, 79.0881], [26.7419, 79.0917], [26.7366, 79.1022], [26.7197, 79.1231], [26.698, 79.1419], [26.6791, 79.1578], [26.6709, 79.1709], [26.6648, 79.1827], [26.6526, 79.1906], [26.642, 79.2044], [26.6344, 79.2196], [26.6222, 79.2263], [26.6135, 79.2412], [26.6057, 79.2487], [26.5935, 79.2699], [26.5846, 79.283], [26.564, 79.3069], [26.5503, 79.3227], [26.5418, 79.3434], [26.5375, 79.3597], [26.5264, 79.3827], [26.5102, 79.3996], [26.5011, 79.4148], [26.4921, 79.4289], [26.4869, 79.4406], [26.4834, 79.4545], [26.4755, 79.4808], [26.4691, 79.4978], [26.4561, 79.5039], [26.4544, 79.5167], [26.4541, 79.5174], [26.4261, 79.5513], [26.4243, 79.5529], [26.4163, 79.5634], [26.4082, 79.575], [26.4062, 79.5782], [26.3928, 79.599], [26.3784, 79.6239], [26.3776, 79.6283], [26.3751, 79.6354], [26.3703, 79.6493], [26.3678, 79.6576], [26.3651, 79.6621], [26.3622, 79.6861], [26.3581, 79.7028], [26.3507, 79.7413], [26.3537, 79.7629], [26.3546, 79.7925], [26.3539, 79.7979], [26.3552, 79.8013], [26.3566, 79.8281], [26.3558, 79.8349], [26.36, 79.8596], [26.3636, 79.8625], [26.3715, 79.8807], [26.3743, 79.9024], [26.3732, 79.9452], [26.3794, 79.9556], [26.3805, 79.9575], [26.3801, 79.971], [26.3787, 79.998], [26.3808, 80.0032], [26.3827, 80.0107], [26.3953, 80.0441], [26.3983, 80.048], [26.4007, 80.0556], [26.4135, 80.1013], [26.4197, 80.1239], [26.4172, 80.1343], [26.4154, 80.1408], [26.4181, 80.1462], [26.4232, 80.1519], [26.4307, 80.164], [26.4326, 80.1697], [26.4347, 80.1745], [26.4366, 80.1786], [26.441, 80.1839], [26.4514, 80.1969], [26.4555, 80.2023], [26.457, 80.2112], [26.4584, 80.2214], [26.4576, 80.2262], [26.4462, 80.2552], [26.4429, 80.2637], [26.4383, 80.2734], [26.429, 80.3037], [26.4209, 80.3199], [26.4192, 80.3239], [26.4095, 80.3491], [26.402, 80.3631], [26.4012, 80.3657], [26.4031, 80.3775], [26.4043, 80.3793], [26.4099, 80.3869], [26.3894, 80.4091], [26.3858, 80.4123], [26.3722, 80.4244], [26.3615, 80.4344], [26.3524, 80.4458], [26.3467, 80.4499]], "cells": [{"cell_id": "2950_7931", "district": "Auraiya", "locations": "Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms)", "lat": 26.55516, "lon": 79.31717, "killed": 148, "sev_rank": 1, "cnt_rank": 1}, {"cell_id": "2939_7950", "district": "Auraiya", "locations": "Khanpur Chauraha", "lat": 26.45539, "lon": 79.50617, "killed": 67, "sev_rank": 2, "cnt_rank": 3}, {"cell_id": "2946_7938", "district": "Auraiya", "locations": "Muradganj thana ajitmal", "lat": 26.52094, "lon": 79.38072, "killed": 50, "sev_rank": 3, "cnt_rank": 4}, {"cell_id": "2934_8038", "district": "Kanpur Nagar", "locations": "Ramadevi Crossing", "lat": 26.4115, "lon": 80.38675, "killed": 39, "sev_rank": 4, "cnt_rank": 5}, {"cell_id": "2940_7949", "district": "Auraiya", "locations": "Jallon", "lat": 26.46351, "lon": 79.4987, "killed": 39, "sev_rank": 5, "cnt_rank": 2}, {"cell_id": "2951_7940", "district": "Auraiya", "locations": "Pratappur thana Ajitmal", "lat": 26.56639, "lon": 79.40111, "killed": 34, "sev_rank": 6, "cnt_rank": 11}, {"cell_id": "3023_7795", "district": "Agra", "locations": "Sabzimandi (500 m)", "lat": 27.21273, "lon": 77.95015, "killed": 31, "sev_rank": 7, "cnt_rank": 6}, {"cell_id": "2954_7923", "district": "Auraiya", "locations": "Lalpur thana Ajitmal", "lat": 26.59294, "lon": 79.23676, "killed": 29, "sev_rank": 8, "cnt_rank": 9}, {"cell_id": "2954_7926", "district": "Auraiya", "locations": "Anantram thana Auraiya", "lat": 26.59493, "lon": 79.26803, "killed": 25, "sev_rank": 9, "cnt_rank": 8}, {"cell_id": "2934_8032", "district": "Kanpur Nagar", "locations": "Nobasta Chauraha", "lat": 26.40656, "lon": 80.32404, "killed": 20, "sev_rank": 10, "cnt_rank": 10}, {"cell_id": "3023_7823", "district": "Firozabad", "locations": "Tundala (1-1 km)", "lat": 27.21329, "lon": 78.23711, "killed": 13, "sev_rank": 11, "cnt_rank": 7}, {"cell_id": "2938_8019", "district": "Kanpur Nagar", "locations": "Bhoti chauraha", "lat": 26.44764, "lon": 80.19343, "killed": 12, "sev_rank": 12, "cnt_rank": 13}, {"cell_id": "3023_7796", "district": "Agra", "locations": "Gurudwara", "lat": 27.21174, "lon": 77.96763, "killed": 12, "sev_rank": 13, "cnt_rank": 16}, {"cell_id": "3026_7819", "district": "Agra", "locations": "Barahan Tiraha", "lat": 27.23656, "lon": 78.19433, "killed": 12, "sev_rank": 14, "cnt_rank": 12}, {"cell_id": "2937_8028", "district": "Kanpur Nagar", "locations": "Kargil petrol pump", "lat": 26.43431, "lon": 80.28692, "killed": 11, "sev_rank": 15, "cnt_rank": 17}, {"cell_id": "3023_7806", "district": "Agra", "locations": "Sahadra chungi", "lat": 27.21161, "lon": 78.06927, "killed": 11, "sev_rank": 16, "cnt_rank": 19}, {"cell_id": "2935_8032", "district": "Kanpur Nagar", "locations": "Yashodanagar chauraha", "lat": 26.41724, "lon": 80.32636, "killed": 10, "sev_rank": 17, "cnt_rank": 20}, {"cell_id": "2939_7951", "district": "Auraiya", "locations": "Dayalpur Auraya", "lat": 26.45519, "lon": 79.51305, "killed": 10, "sev_rank": 18, "cnt_rank": 15}, {"cell_id": "3023_7809", "district": "Agra", "locations": "Chaleshar", "lat": 27.21507, "lon": 78.09015, "killed": 10, "sev_rank": 19, "cnt_rank": 14}, {"cell_id": "3024_7813", "district": "Agra", "locations": "Kuberpur", "lat": 27.22302, "lon": 78.13092, "killed": 10, "sev_rank": 20, "cnt_rank": 18}], "bases": [{"name": "Tundla Toll Plaza (NHAI toll plaza)", "district": "Firozabad", "lat": 27.21825, "lon": 78.27282}, {"name": "Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza)", "district": "Firozabad", "lat": 26.99652, "lon": 78.77733}, {"name": "Anantram Toll Plaza (NHAI toll plaza)", "district": "Auraiya", "lat": 26.59493, "lon": 79.26803}, {"name": "Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza)", "district": "Kanpur Dehat", "lat": 26.38542, "lon": 80.01895}], "rec": {"4": [{"step": 1, "name": "Ajitmal (Block HWC PHC / CHC)", "district": "Auraiya", "cand_type": "hospital_or_trauma", "lat": 26.56346, "lon": 79.31677, "cum_pct": 48.23}, {"step": 2, "name": "Hotspot: Khanpur Chauraha (Auraiya)", "district": "Auraiya", "cand_type": "hotspot_centre", "lat": 26.45539, "lon": 79.50617, "cum_pct": 67.79}, {"step": 3, "name": "Hotspot: Nobasta Chauraha (Kanpur Nagar)", "district": "Kanpur Nagar", "cand_type": "hotspot_centre", "lat": 26.40656, "lon": 80.32404, "cum_pct": 81.28}, {"step": 4, "name": "SN Medical College Emergency (Sarojini Naidu Hospital)", "district": "Agra", "cand_type": "hospital_or_trauma", "lat": 27.18812, "lon": 78.0016, "cum_pct": 92.07}], "5": [{"step": 1, "name": "Ajitmal (Block HWC PHC / CHC)", "district": "Auraiya", "cand_type": "hospital_or_trauma", "lat": 26.56346, "lon": 79.31677, "cum_pct": 48.23}, {"step": 2, "name": "Hotspot: Khanpur Chauraha (Auraiya)", "district": "Auraiya", "cand_type": "hotspot_centre", "lat": 26.45539, "lon": 79.50617, "cum_pct": 67.79}, {"step": 3, "name": "Hotspot: Nobasta Chauraha (Kanpur Nagar)", "district": "Kanpur Nagar", "cand_type": "hotspot_centre", "lat": 26.40656, "lon": 80.32404, "cum_pct": 81.28}, {"step": 4, "name": "SN Medical College Emergency (Sarojini Naidu Hospital)", "district": "Agra", "cand_type": "hospital_or_trauma", "lat": 27.18812, "lon": 78.0016, "cum_pct": 92.07}, {"step": 5, "name": "Hotspot: Barahan Tiraha (Agra)", "district": "Agra", "cand_type": "hotspot_centre", "lat": 27.23656, "lon": 78.19433, "cum_pct": 97.98}], "6": [{"step": 1, "name": "Ajitmal (Block HWC PHC / CHC)", "district": "Auraiya", "cand_type": "hospital_or_trauma", "lat": 26.56346, "lon": 79.31677, "cum_pct": 48.23}, {"step": 2, "name": "Hotspot: Khanpur Chauraha (Auraiya)", "district": "Auraiya", "cand_type": "hotspot_centre", "lat": 26.45539, "lon": 79.50617, "cum_pct": 67.79}, {"step": 3, "name": "Hotspot: Nobasta Chauraha (Kanpur Nagar)", "district": "Kanpur Nagar", "cand_type": "hotspot_centre", "lat": 26.40656, "lon": 80.32404, "cum_pct": 81.28}, {"step": 4, "name": "SN Medical College Emergency (Sarojini Naidu Hospital)", "district": "Agra", "cand_type": "hospital_or_trauma", "lat": 27.18812, "lon": 78.0016, "cum_pct": 92.07}, {"step": 5, "name": "Hotspot: Barahan Tiraha (Agra)", "district": "Agra", "cand_type": "hotspot_centre", "lat": 27.23656, "lon": 78.19433, "cum_pct": 97.98}, {"step": 6, "name": "Hotspot: Bhoti chauraha (Kanpur Nagar)", "district": "Kanpur Nagar", "cand_type": "hotspot_centre", "lat": 26.44764, "lon": 80.19343, "cum_pct": 100.0}]}, "ba": {"4_15": {"base_pct": 36.26, "base_killed": 215, "rec_pct": 71.33, "rec_killed": 423, "gain_pp": 35.07, "extra_killed": 208}, "4_20": {"base_pct": 38.28, "base_killed": 227, "rec_pct": 92.07, "rec_killed": 546, "gain_pp": 53.79, "extra_killed": 319}, "4_30": {"base_pct": 54.13, "base_killed": 321, "rec_pct": 95.78, "rec_killed": 568, "gain_pp": 41.65, "extra_killed": 247}, "5_15": {"base_pct": 36.26, "base_killed": 215, "rec_pct": 77.23, "rec_killed": 458, "gain_pp": 40.97, "extra_killed": 243}, "5_20": {"base_pct": 38.28, "base_killed": 227, "rec_pct": 97.98, "rec_killed": 581, "gain_pp": 59.7, "extra_killed": 354}, "5_30": {"base_pct": 54.13, "base_killed": 321, "rec_pct": 100.0, "rec_killed": 593, "gain_pp": 45.87, "extra_killed": 272}, "6_15": {"base_pct": 36.26, "base_killed": 215, "rec_pct": 79.26, "rec_killed": 470, "gain_pp": 43.0, "extra_killed": 255}, "6_20": {"base_pct": 38.28, "base_killed": 227, "rec_pct": 100.0, "rec_killed": 593, "gain_pp": 61.72, "extra_killed": 366}, "6_30": {"base_pct": 54.13, "base_killed": 321, "rec_pct": 100.0, "rec_killed": 593, "gain_pp": 45.87, "extra_killed": 272}}, "bt": [{"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 15, "strategy": "Current 4 NHAI Toll Bases", "covered": 136, "total": 432, "pct": 31.48}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 15, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 264, "total": 432, "pct": 61.11}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 15, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 264, "total": 432, "pct": 61.11}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 20, "strategy": "Current 4 NHAI Toll Bases", "covered": 148, "total": 432, "pct": 34.26}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 20, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 339, "total": 432, "pct": 78.47}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 20, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 339, "total": 432, "pct": 78.47}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 30, "strategy": "Current 4 NHAI Toll Bases", "covered": 227, "total": 432, "pct": 52.55}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 30, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 403, "total": 432, "pct": 93.29}, {"split": "Built on 2011 \u2192 Checked on 2012\u20132013", "target": 30, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 403, "total": 432, "pct": 93.29}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 15, "strategy": "Current 4 NHAI Toll Bases", "covered": 59, "total": 176, "pct": 33.52}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 15, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 109, "total": 176, "pct": 61.93}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 15, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 109, "total": 176, "pct": 61.93}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 20, "strategy": "Current 4 NHAI Toll Bases", "covered": 71, "total": 176, "pct": 40.34}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 20, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 149, "total": 176, "pct": 84.66}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 20, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 149, "total": 176, "pct": 84.66}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 30, "strategy": "Current 4 NHAI Toll Bases", "covered": 99, "total": 176, "pct": 56.25}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 30, "strategy": "StreetSafe Plan (4 ambulances, past years only)", "covered": 160, "total": 176, "pct": 90.91}, {"split": "Built on 2011\u20132012 \u2192 Checked on 2013", "target": 30, "strategy": "Crash-Count Plan (4 ambulances, past years only)", "covered": 161, "total": 176, "pct": 91.48}], "new_sites": [{"location": "NH-19 Site S1: At the edge of flyover preceded by a merge", "lat": 27.20891, "lon": 78.01094, "toll_min": 50.5, "k4_min": 4.9, "w20_toll": false, "w20_k4": true}, {"location": "NH-19 Site S2: At the edge of the flyover; bus pick up area; curve indications", "lat": 27.20991, "lon": 78.05805, "toll_min": 41.5, "k4_min": 11.9, "w20_toll": false, "w20_k4": true}, {"location": "NH-19 Site S3: Roadside shops on a flat stretch", "lat": 27.21735, "lon": 78.08242, "toll_min": 36.7, "k4_min": 16.8, "w20_toll": false, "w20_k4": true}, {"location": "NH-19 Site S4: A flat stretch", "lat": 27.23145, "lon": 78.1656, "toll_min": 20.9, "k4_min": 33.0, "w20_toll": false, "w20_k4": false}, {"location": "NH-19 Site S5: A flat stretch with a speed limit sign", "lat": 27.23144, "lon": 78.20538, "toll_min": 13.3, "k4_min": 40.4, "w20_toll": true, "w20_k4": false}], "trauma_scen": [{"scenario": "Original 6 listed trauma centres", "cells": 15, "deaths": 537, "amin": 61.4, "amax": 92.8}, {"scenario": "Plus Rama Devi trauma centre (new list)", "cells": 15, "deaths": 537, "amin": 61.4, "amax": 92.8}, {"scenario": "What-if: also treat Auraiya ASMC as trauma-capable (not designated)", "cells": 14, "deaths": 512, "amin": 31.8, "amax": 61.4}], "tod": [{"band": "00:00-03:00", "pct": 8.8}, {"band": "03:00-06:00", "pct": 8.8}, {"band": "06:00-09:00", "pct": 11.4}, {"band": "09:00-12:00", "pct": 12.4}, {"band": "12:00-15:00", "pct": 12.9}, {"band": "15:00-18:00", "pct": 15.3}, {"band": "18:00-21:00", "pct": 17.8}, {"band": "21:00-24:00", "pct": 12.5}]};
+let state = { k: 4, target: 20, layer: 'both' };
+
+const map = L.map('map', { scrollWheelZoom: false }).setView([26.78, 79.15], 8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18,
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+L.polyline(DATA.corridor, { color: '#3B82F6', weight: 3, opacity: 0.75 }).addTo(map);
+const layerGroup = L.layerGroup().addTo(map);
+
+const mapLegend = L.control({ position: 'bottomleft' });
+mapLegend.onAdd = function() {
+  const div = L.DomUtil.create('div', 'map-index');
+  div.innerHTML = `
+    <div class="map-index-hdr">Map Index</div>
+    <div class="leg-row"><span class="dot" style="background:#C93B2B; border:1.5px solid #991B1B; flex-shrink:0"></span><span><b>Red:</b> Crash hotspot (size = deaths)</span></div>
+    <div class="leg-row"><span class="sym-ring-green"></span><span><b>Green:</b> StreetSafe post + reach</span></div>
+    <div class="leg-row"><span class="sym-ring-grey"></span><span><b>Grey dashed:</b> Toll plaza + reach</span></div>
+    <div class="leg-row"><span class="dot" style="background:#E89B0C; border:1.5px solid #92400E; flex-shrink:0"></span><span><b>Amber:</b> 2025 Agra check site</span></div>
+    <div class="leg-row"><span class="sym-line"></span><span><b>Blue line:</b> NH-19 highway</span></div>
+  `;
+  return div;
+};
+mapLegend.addTo(map);
+
+
+function radiusMeters(min) {
+  return ((40 * (min / 60)) / 1.3) * 1000;
+}
+
+function renderMap() {
+  layerGroup.clearLayers();
+  const radM = radiusMeters(state.target);
+
+  DATA.cells.forEach(c => {
+    const r = Math.max(6, Math.min(20, Math.sqrt(c.killed) * 1.55));
+    L.circleMarker([c.lat, c.lon], {
+      radius: r, color: '#991B1B', weight: 1.5, fillColor: '#C93B2B', fillOpacity: 0.65
+    }).bindPopup(`<b>${c.locations}</b><br>${c.district} · <b>${c.killed} deaths</b><br>Severity Rank #${c.sev_rank} (Count #${c.cnt_rank})`).addTo(layerGroup);
+  });
+
+  DATA.new_sites.forEach((s, idx) => {
+    L.circleMarker([s.lat, s.lon], {
+      radius: 6, color: '#92400E', weight: 1.5, fillColor: '#E89B0C', fillOpacity: 0.9
+    }).bindPopup(`<b>2025 Agra Site S${idx+1}</b><br>${s.location}<br>Toll: ${s.toll_min} min · k=4: ${s.k4_min} min`).addTo(layerGroup);
+  });
+
+  if (state.layer === 'both' || state.layer === 'before') {
+    DATA.bases.forEach(b => {
+      L.circle([b.lat, b.lon], {
+        radius: radM, color: '#64748B', weight: 1.5, dashArray: '5,5', fillColor: '#64748B', fillOpacity: 0.08
+      }).addTo(layerGroup);
+      L.circleMarker([b.lat, b.lon], {
+        radius: 7, color: '#0F1A2B', weight: 2, fillColor: '#94A3B8', fillOpacity: 0.95
+      }).bindPopup(`<b>Toll Plaza (Baseline):</b><br>${b.name}`).addTo(layerGroup);
+    });
+  }
+
+  if (state.layer === 'both' || state.layer === 'after') {
+    DATA.rec[String(state.k)].forEach(st => {
+      L.circle([st.lat, st.lon], {
+        radius: radM, color: '#1E8E7E', weight: 2, fillColor: '#1E8E7E', fillOpacity: 0.14
+      }).addTo(layerGroup);
+      L.circleMarker([st.lat, st.lon], {
+        radius: 8, color: '#064E3B', weight: 2, fillColor: '#1E8E7E', fillOpacity: 0.95
+      }).bindPopup(`<b>Recommended #${st.step} (k=${state.k}):</b><br>${st.name} (${st.district})<br>Cumulative coverage: <b>${st.cum_pct}%</b>`).addTo(layerGroup);
+    });
+  }
+}
+
+function renderKPIsAndRecTable() {
+  const m = DATA.ba[`${state.k}_${state.target}`];
+
+  document.getElementById('kpi-base').textContent = m.base_pct.toFixed(2) + '%';
+  document.getElementById('kpi-base-sub').textContent = `${m.base_killed} / 593 deaths within ${state.target} min (4 toll plazas)`;
+  document.getElementById('kpi-rec').textContent = m.rec_pct.toFixed(2) + '%';
+  document.getElementById('kpi-rec-sub').textContent = `${m.rec_killed} / 593 deaths within ${state.target} min (k = ${state.k}, in-sample)`;
+  document.getElementById('kpi-gain').textContent = '+' + m.gain_pp.toFixed(2) + ' pp';
+  document.getElementById('kpi-gain-sub').textContent = `+${m.extra_killed} more recorded deaths in reach · in-sample`;
+
+  document.getElementById('rec-table-title').textContent = `Recommended Ambulance Posts (k = ${state.k})`;
+  document.getElementById('rec-tbody').innerHTML = DATA.rec[String(state.k)].map(r => `
+    <tr>
+      <td><b>#${r.step}</b></td>
+      <td>${r.name}</td>
+      <td>${r.district}</td>
+      <td>${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}</td>
+      <td><b>${r.cum_pct.toFixed(2)}%</b></td>
+    </tr>
+  `).join('');
+}
+
+function renderStaticTables() {
+  document.getElementById('sites2025-tbody').innerHTML = DATA.new_sites.map((s, i) => `
+    <tr>
+      <td>S${i+1}: ${s.location.replace(/^NH-19 Site S\d+:\s*/, '')}</td>
+      <td>${s.toll_min}</td>
+      <td><b>${s.k4_min}</b></td>
+      <td><span class="pill ${s.w20_toll ? 'pill-yes' : 'pill-no'}">${s.w20_toll ? 'Yes' : 'No'}</span></td>
+      <td><span class="pill ${s.w20_k4 ? 'pill-yes' : 'pill-no'}">${s.w20_k4 ? 'Yes' : 'No'}</span></td>
+    </tr>
+  `).join('');
+
+  document.getElementById('trauma-tbody').innerHTML = DATA.trauma_scen.map(t => `
+    <tr>
+      <td>${t.scenario}</td>
+      <td><b>${t.cells} / 20</b></td>
+      <td><b>${t.deaths}</b></td>
+      <td>${t.amin}–${t.amax} min</td>
+    </tr>
+  `).join('');
+
+  const maxPct = Math.max(...DATA.tod.map(d => d.pct));
+  document.getElementById('tod-bars').innerHTML = DATA.tod.map(d => `
+    <div class="bar-row">
+      <div><b>${d.band}</b></div>
+      <div class="bar-track"><div class="bar-fill ${d.pct === maxPct ? 'peak' : ''}" style="width:${(d.pct / maxPct * 100).toFixed(1)}%"></div></div>
+      <div style="text-align:right; font-weight:700">${d.pct.toFixed(1)}%</div>
+    </div>
+  `).join('');
+
+  document.getElementById('bt-tbody').innerHTML = DATA.bt.map(r => `
+    <tr class="${r.target === 20 && r.strategy.includes('StreetSafe') ? 'hl' : ''}">
+      <td>${r.split}</td>
+      <td>${r.target} min</td>
+      <td>${r.strategy}</td>
+      <td>${r.covered} / ${r.total}</td>
+      <td><b>${r.pct.toFixed(2)}%</b></td>
+    </tr>
+  `).join('');
+}
+
+function setActive(btn) {
+  Array.from(btn.parentElement.querySelectorAll('.btn')).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setK(k, btn) { state.k = k; setActive(btn); renderKPIsAndRecTable(); renderMap(); }
+function setTarget(t, btn) { state.target = t; setActive(btn); renderKPIsAndRecTable(); renderMap(); }
+function setLayer(l, btn) { state.layer = l; setActive(btn); renderMap(); }
+
+renderStaticTables();
+renderKPIsAndRecTable();
+renderMap();
+</script>
+</body>
+</html>

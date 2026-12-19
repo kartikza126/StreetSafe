@@ -1,0 +1,7 @@
+speed_assumption,target_min,cells_covered,total_cells,cells_covered_pct,killed_covered,total_killed,severity_covered_pct,day_weighted_sev_covered,night_weighted_sev_covered
+40 km/h (baseline approx),15,4,20,20.0,215,593,36.26,728.8,346.2
+40 km/h (baseline approx),20,5,20,25.0,227,593,38.28,769.5,365.5
+40 km/h (baseline approx),30,8,20,40.0,321,593,54.13,1088.2,516.8
+50 km/h (highway sensitivity),15,5,20,25.0,227,593,38.28,769.5,365.5
+50 km/h (highway sensitivity),20,5,20,25.0,227,593,38.28,769.5,365.5
+50 km/h (highway sensitivity),30,10,20,50.0,343,593,57.84,1162.8,552.2

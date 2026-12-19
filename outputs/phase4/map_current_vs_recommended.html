@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_017a386254f2e437b633117f29aef4c6 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_017a386254f2e437b633117f29aef4c6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_017a386254f2e437b633117f29aef4c6 = L.map(
+                "map_017a386254f2e437b633117f29aef4c6",
+                {
+                    center: [26.74228575, 79.16393832499999],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6a6b081f9b9b3dc7119cc9794ee782f4 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6a6b081f9b9b3dc7119cc9794ee782f4.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var feature_group_bb5912bc1707dcd219469b39c93fe3a7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_c2eed066c54296ff65f52f13128ea399 = L.polyline(
+                [[27.2233, 77.9083], [27.2214, 77.9179], [27.2211, 77.9202], [27.2208, 77.9279], [27.22, 77.9321], [27.2175, 77.9444], [27.2169, 77.9472], [27.2153, 77.9515], [27.2148, 77.9543], [27.2142, 77.9556], [27.2128, 77.9582], [27.2109, 77.9624], [27.2099, 77.9657], [27.2097, 77.976], [27.21, 77.9833], [27.2102, 77.9851], [27.211, 77.9942], [27.2112, 77.9968], [27.2116, 78.0], [27.2084, 78.0212], [27.2079, 78.0247], [27.2074, 78.0278], [27.2069, 78.0297], [27.2058, 78.0329], [27.2045, 78.0371], [27.2042, 78.0375], [27.2028, 78.0403], [27.2026, 78.0414], [27.2034, 78.0451], [27.2053, 78.049], [27.2086, 78.0556], [27.2103, 78.0593], [27.2105, 78.0593], [27.2107, 78.0605], [27.2117, 78.068], [27.2123, 78.0707], [27.2135, 78.0729], [27.2161, 78.0758], [27.2173, 78.08], [27.2174, 78.0819], [27.2165, 78.0882], [27.2163, 78.0892], [27.2171, 78.0945], [27.2178, 78.0968], [27.2186, 78.0985], [27.2239, 78.1157], [27.2249, 78.1214], [27.2256, 78.1257], [27.2266, 78.1314], [27.2279, 78.1384], [27.2287, 78.1473], [27.232, 78.1697], [27.2309, 78.1787], [27.2305, 78.1815], [27.2315, 78.1869], [27.2325, 78.1887], [27.2337, 78.1956], [27.2317, 78.2101], [27.2312, 78.2247], [27.2302, 78.2263], [27.2289, 78.2274], [27.2276, 78.2294], [27.227, 78.2338], [27.228, 78.2368], [27.2227, 78.2529], [27.222, 78.2547], [27.2193, 78.2672], [27.2114, 78.2954], [27.2094, 78.3012], [27.2088, 78.3021], [27.2024, 78.3186], [27.1996, 78.3248], [27.1974, 78.3308], [27.1936, 78.3378], [27.1924, 78.3407], [27.192, 78.3451], [27.2005, 78.3644], [27.2061, 78.3868], [27.2062, 78.391], [27.2016, 78.4119], [27.1982, 78.4198], [27.1957, 78.4235], [27.1858, 78.4365], [27.1796, 78.4443], [27.1714, 78.4514], [27.1676, 78.4531], [27.1596, 78.4538], [27.1552, 78.4565], [27.1461, 78.467], [27.1367, 78.478], [27.1336, 78.4824], [27.1313, 78.4886], [27.128, 78.4966], [27.1237, 78.5023], [27.1232, 78.5054], [27.1227, 78.5198], [27.1219, 78.5266], [27.1224, 78.5279], [27.1198, 78.5429], [27.1162, 78.5538], [27.1125, 78.564], [27.1104, 78.5737], [27.1133, 78.5807], [27.1143, 78.5853], [27.1139, 78.5879], [27.1111, 78.594], [27.1067, 78.6001], [27.1016, 78.6079], [27.0958, 78.6105], [27.0926, 78.614], [27.0845, 78.63], [27.0799, 78.6398], [27.0738, 78.651], [27.067, 78.6662], [27.0679, 78.6733], [27.0704, 78.6813], [27.0717, 78.6894], [27.0639, 78.6987], [27.056, 78.7056], [27.0475, 78.7133], [27.0409, 78.7185], [27.034, 78.7232], [27.0284, 78.7293], [27.0217, 78.7403], [27.0113, 78.7552], [27.008, 78.7622], [27.0066, 78.7672], [27.0034, 78.7695], [26.9999, 78.7716], [26.9965, 78.7773], [26.9863, 78.7902], [26.982, 78.7958], [26.9758, 78.8034], [26.972, 78.8081], [26.9668, 78.8143], [26.9632, 78.8187], [26.9524, 78.8302], [26.9473, 78.8369], [26.9417, 78.8437], [26.9328, 78.854], [26.9259, 78.8615], [26.9184, 78.8693], [26.9116, 78.8763], [26.9069, 78.8802], [26.901, 78.8847], [26.8954, 78.8885], [26.8907, 78.8921], [26.8882, 78.8964], [26.886, 78.9023], [26.8834, 78.9048], [26.8768, 78.9099], [26.8714, 78.9141], [26.8676, 78.9175], [26.86, 78.9254], [26.8529, 78.9319], [26.843, 78.9415], [26.8386, 78.9462], [26.8368, 78.9515], [26.8293, 78.9645], [26.8181, 78.9825], [26.8091, 78.9969], [26.8041, 79.0048], [26.7994, 79.0122], [26.7971, 79.0171], [26.7946, 79.0243], [26.7916, 79.0333], [26.79, 79.0356], [26.788, 79.0374], [26.7851, 79.0386], [26.7781, 79.0404], [26.7692, 79.0427], [26.7646, 79.0444], [26.762, 79.0489], [26.7602, 79.0521], [26.7582, 79.0567], [26.7558, 79.0629], [26.7525, 79.0715], [26.7484, 79.0827], [26.7462, 79.0872], [26.7439, 79.0888], [26.7422, 79.0912], [26.7392, 79.097], [26.7359, 79.1034], [26.7258, 79.1157], [26.7167, 79.126], [26.7031, 79.1381], [26.6911, 79.1462], [26.6806, 79.1562], [26.6728, 79.1648], [26.6702, 79.173], [26.6672, 79.1799], [26.6619, 79.1849], [26.6535, 79.1895], [26.6475, 79.1962], [26.642, 79.2044], [26.6378, 79.2152], [26.6335, 79.2202], [26.6269, 79.2237], [26.6199, 79.2279], [26.615, 79.2373], [26.6099, 79.2444], [26.6051, 79.2494], [26.6, 79.2605], [26.5925, 79.2709], [26.5864, 79.2804], [26.5776, 79.2915], [26.5664, 79.3039], [26.553, 79.3185], [26.5498, 79.3244], [26.5463, 79.335], [26.5401, 79.3474], [26.538, 79.3571], [26.5337, 79.368], [26.5272, 79.3813], [26.5183, 79.391], [26.5087, 79.4013], [26.5026, 79.4113], [26.4993, 79.4174], [26.4931, 79.4269], [26.4882, 79.435], [26.4869, 79.4406], [26.4855, 79.4463], [26.482, 79.4607], [26.478, 79.4739], [26.4733, 79.4873], [26.4695, 79.4974], [26.4649, 79.4997], [26.4581, 79.5027], [26.4563, 79.5036], [26.4554, 79.5047], [26.4548, 79.5056], [26.4544, 79.5074], [26.4542, 79.5117], [26.4534, 79.5195], [26.4394, 79.5373], [26.4374, 79.5395], [26.4307, 79.5475], [26.4297, 79.5486], [26.4267, 79.5507], [26.4204, 79.558], [26.4198, 79.5587], [26.4127, 79.5686], [26.404, 79.5848], [26.4033, 79.5857], [26.3984, 79.59], [26.3951, 79.5955], [26.3917, 79.6001], [26.3878, 79.6072], [26.3841, 79.6126], [26.3798, 79.6167], [26.3783, 79.6201], [26.3733, 79.6403], [26.3678, 79.6576], [26.3666, 79.6602], [26.3641, 79.6635], [26.3612, 79.6786], [26.3622, 79.6901], [26.3558, 79.7092], [26.3529, 79.7184], [26.3522, 79.7221], [26.35, 79.7379], [26.3536, 79.7608], [26.3543, 79.7793], [26.3547, 79.7915], [26.3538, 79.795], [26.3562, 79.8215], [26.3566, 79.8293], [26.3553, 79.8434], [26.3587, 79.8565], [26.3594, 79.8588], [26.3619, 79.8611], [26.3647, 79.8639], [26.3706, 79.8783], [26.3719, 79.8814], [26.3714, 79.9267], [26.3722, 79.9395], [26.3725, 79.9425], [26.3737, 79.9464], [26.3744, 79.9479], [26.3746, 79.9484], [26.376, 79.9505], [26.3774, 79.9525], [26.3808, 79.9582], [26.3805, 79.9627], [26.3803, 79.9653], [26.3801, 79.9687], [26.3784, 79.9962], [26.3786, 79.9973], [26.3788, 79.9984], [26.3792, 79.9997], [26.3823, 80.009], [26.39, 80.0306], [26.3995, 80.0515], [26.4169, 80.1129], [26.4193, 80.1224], [26.4196, 80.1245], [26.4157, 80.1391], [26.4154, 80.1408], [26.4175, 80.1459], [26.4186, 80.1466], [26.4221, 80.1494], [26.4232, 80.1511], [26.4237, 80.1545], [26.4244, 80.1566], [26.4252, 80.1581], [26.4286, 80.1609], [26.4317, 80.1667], [26.4328, 80.1702], [26.4341, 80.1731], [26.4423, 80.1854], [26.4461, 80.1903], [26.4557, 80.2051], [26.4569, 80.2112], [26.457, 80.2134], [26.4583, 80.223], [26.4575, 80.2262], [26.4514, 80.242], [26.449, 80.2482], [26.4438, 80.2614], [26.4416, 80.2665], [26.4383, 80.2734], [26.4361, 80.2874], [26.4354, 80.2904], [26.418, 80.3273], [26.4163, 80.3316], [26.4149, 80.3355], [26.4107, 80.3468], [26.405, 80.3576], [26.4025, 80.3621], [26.4014, 80.365], [26.4011, 80.3659], [26.4009, 80.3678], [26.4019, 80.3749], [26.406, 80.381], [26.407, 80.3819], [26.4081, 80.3831], [26.4098, 80.3864], [26.4095, 80.3886], [26.4089, 80.3896], [26.3972, 80.4025], [26.394, 80.4053], [26.3858, 80.4123], [26.3813, 80.416], [26.3695, 80.4268], [26.363, 80.4327], [26.3615, 80.4342], [26.3572, 80.4415], [26.355, 80.4438], [26.3539, 80.4446], [26.3508, 80.447], [26.3467, 80.4499]],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2563eb", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_bb5912bc1707dcd219469b39c93fe3a7);
+        
+    
+            feature_group_bb5912bc1707dcd219469b39c93fe3a7.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_86ebd11866f6b5a4eff7956fbb566c98 = L.circleMarker(
+                [26.555156, 79.3171705],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.81518257877537, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_86ebd11866f6b5a4eff7956fbb566c98.bindTooltip(
+                `<div>
+                     #1 Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms) (Auraiya): 148 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78f1524a0a4ecac78e5a7b10207f9d13 = L.circleMarker(
+                [26.455388, 79.506172],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.640958603434186, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_78f1524a0a4ecac78e5a7b10207f9d13.bindTooltip(
+                `<div>
+                     #2 Khanpur Chauraha (Auraiya): 67 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_340a4d2e4b9e03eb3e21936ce04536c9 = L.circleMarker(
+                [26.520941, 79.380718],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.19238815542512, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_340a4d2e4b9e03eb3e21936ce04536c9.bindTooltip(
+                `<div>
+                     #3 Muradganj thana ajitmal (Auraiya): 50 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce30cec7a9232de48e26bfc1529accff = L.circleMarker(
+                [26.411502, 80.386751],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.118497397917919, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_ce30cec7a9232de48e26bfc1529accff.bindTooltip(
+                `<div>
+                     #4 Ramadevi Crossing (Kanpur Nagar): 39 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31cab3458e6e7014d891df28341f631c = L.circleMarker(
+                [26.463513, 79.498703],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.118497397917919, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_31cab3458e6e7014d891df28341f631c.bindTooltip(
+                `<div>
+                     #5 Jallon (Auraiya): 39 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c330f26cfa886f498b141ea84724caa = L.circleMarker(
+                [26.566389, 79.401111],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.580237463298891, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_0c330f26cfa886f498b141ea84724caa.bindTooltip(
+                `<div>
+                     #6 Pratappur thana Ajitmal (Auraiya): 34 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f0f0b3b10ee314454610be00f3b8b3d = L.circleMarker(
+                [27.21273, 77.950149],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.238093671679028, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_2f0f0b3b10ee314454610be00f3b8b3d.bindTooltip(
+                `<div>
+                     #7 Sabzimandi (500 m) (Agra): 31 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_585880df1f71f29798c30f8b8cce851b = L.circleMarker(
+                [26.592937, 79.236761],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.000714249274855, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_585880df1f71f29798c30f8b8cce851b.bindTooltip(
+                `<div>
+                     #8 Lalpur thana Ajitmal (Auraiya): 29 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3795206810f9b3b714c7ee8355945d90 = L.circleMarker(
+                [26.594931, 79.268034],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_3795206810f9b3b714c7ee8355945d90.bindTooltip(
+                `<div>
+                     #9 Anantram thana Auraiya (Auraiya): 25 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15241e903496fdfdf79a2dcc748c5edc = L.circleMarker(
+                [26.406562, 80.324038],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.813776741499453, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_15241e903496fdfdf79a2dcc748c5edc.bindTooltip(
+                `<div>
+                     #10 Nobasta Chauraha (Kanpur Nagar): 20 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ad2963d9f20120cfa784725ce495b6f = L.circleMarker(
+                [27.213286, 78.237112],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.687216658103186, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_4ad2963d9f20120cfa784725ce495b6f.bindTooltip(
+                `<div>
+                     #11 Tundala (1-1 km) (Firozabad): 13 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a250b18977c63870505c402ba1ff701b = L.circleMarker(
+                [26.447639, 80.193427],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.503332099679081, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_a250b18977c63870505c402ba1ff701b.bindTooltip(
+                `<div>
+                     #12 Bhoti chauraha (Kanpur Nagar): 12 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c45e439157b226e90e9670f06fde433 = L.circleMarker(
+                [27.211737, 77.967631],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.503332099679081, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_0c45e439157b226e90e9670f06fde433.bindTooltip(
+                `<div>
+                     #13 Gurudwara (Agra): 12 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58c0346f0de57f0c53e9183ef250d970 = L.circleMarker(
+                [27.236562, 78.194328],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.503332099679081, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_58c0346f0de57f0c53e9183ef250d970.bindTooltip(
+                `<div>
+                     #14 Barahan Tiraha (Agra): 12 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7312dbfc7f5166cc4cd0c065180cb0d1 = L.circleMarker(
+                [26.434313, 80.286922],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.311612227462021, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_7312dbfc7f5166cc4cd0c065180cb0d1.bindTooltip(
+                `<div>
+                     #15 Kargil petrol pump (Kanpur Nagar): 11 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59407f3cc5025f253d654e578c626616 = L.circleMarker(
+                [27.211613, 78.069266],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.311612227462021, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_59407f3cc5025f253d654e578c626616.bindTooltip(
+                `<div>
+                     #16 Sahadra chungi (Agra): 11 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec1f963af91d18ba560254a13089ded8 = L.circleMarker(
+                [26.417238, 80.326359],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.110960958218893, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_ec1f963af91d18ba560254a13089ded8.bindTooltip(
+                `<div>
+                     #17 Yashodanagar chauraha (Kanpur Nagar): 10 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8e4a7babb1391c4852da49872fba518 = L.circleMarker(
+                [26.455187, 79.513047],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.110960958218893, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_f8e4a7babb1391c4852da49872fba518.bindTooltip(
+                `<div>
+                     #18 Dayalpur Auraya (Auraiya): 10 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87a897f747dfc6ab27266ef35e0e3ea5 = L.circleMarker(
+                [27.21507, 78.090148],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.110960958218893, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_87a897f747dfc6ab27266ef35e0e3ea5.bindTooltip(
+                `<div>
+                     #19 Chaleshar (Agra): 10 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d58fc1902baf9100bea62e239e96c7a = L.circleMarker(
+                [27.223021, 78.130919],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.110960958218893, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58);
+        
+    
+            circle_marker_2d58fc1902baf9100bea62e239e96c7a.bindTooltip(
+                `<div>
+                     #20 Kuberpur (Agra): 10 killed
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var feature_group_6489233f50bd02a1a53e133ee3aace29 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_e96754c5a6d7fe32115680db7bf375df = L.circle(
+                [27.218247, 78.272821],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": "5,5", "dashOffset": null, "fill": true, "fillColor": "#64748b", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var marker_e755c81cc374dfc8af60ec3d26970406 = L.marker(
+                [27.218247, 78.272821],
+                {
+}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var icon_209252ce2d7b229e24183c816feb143c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e755c81cc374dfc8af60ec3d26970406.bindTooltip(
+                `<div>
+                     Current Base: Tundla Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e755c81cc374dfc8af60ec3d26970406.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e755c81cc374dfc8af60ec3d26970406.setIcon(icon_209252ce2d7b229e24183c816feb143c);
+            
+    
+            var circle_36d1ce19237468b0852887bc4d742cbe = L.circle(
+                [26.996524, 78.777334],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": "5,5", "dashOffset": null, "fill": true, "fillColor": "#64748b", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var marker_a2b4b41b44220a36bf4804dd27893771 = L.marker(
+                [26.996524, 78.777334],
+                {
+}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var icon_904e2f981ab8d44d45cbf05348d0c0c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_a2b4b41b44220a36bf4804dd27893771.bindTooltip(
+                `<div>
+                     Current Base: Gurau (Semra Atikabad) Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a2b4b41b44220a36bf4804dd27893771.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a2b4b41b44220a36bf4804dd27893771.setIcon(icon_904e2f981ab8d44d45cbf05348d0c0c6);
+            
+    
+            var circle_6fbae910992037a680afb38e92f9fcb2 = L.circle(
+                [26.594931, 79.268034],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": "5,5", "dashOffset": null, "fill": true, "fillColor": "#64748b", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var marker_057f353bb81acb045fd103d5059632ce = L.marker(
+                [26.594931, 79.268034],
+                {
+}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var icon_436a6da624e23c7212ce724ae01c3400 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_057f353bb81acb045fd103d5059632ce.bindTooltip(
+                `<div>
+                     Current Base: Anantram Toll Plaza (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_057f353bb81acb045fd103d5059632ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_057f353bb81acb045fd103d5059632ce.setIcon(icon_436a6da624e23c7212ce724ae01c3400);
+            
+    
+            var circle_7d88da57820747685cbbfed9820a1fbc = L.circle(
+                [26.385421, 80.018945],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": "5,5", "dashOffset": null, "fill": true, "fillColor": "#64748b", "fillOpacity": 0.12, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var marker_a07dc7f1393e3cac732ae0ca257ad4bb = L.marker(
+                [26.385421, 80.018945],
+                {
+}
+            ).addTo(feature_group_6489233f50bd02a1a53e133ee3aace29);
+        
+    
+            var icon_d43a19f700cbede2a583b7b345825b73 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_a07dc7f1393e3cac732ae0ca257ad4bb.bindTooltip(
+                `<div>
+                     Current Base: Barajod / Barajore Toll Plaza (earlier Sikandara) (NHAI toll plaza)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a07dc7f1393e3cac732ae0ca257ad4bb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a07dc7f1393e3cac732ae0ca257ad4bb.setIcon(icon_d43a19f700cbede2a583b7b345825b73);
+            
+    
+            feature_group_6489233f50bd02a1a53e133ee3aace29.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var feature_group_6681c9091b751859d7ac35eaa7b1b389 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_436530478c25de335cf0bef7b70e8861 = L.circle(
+                [26.563462, 79.316766],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.18, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var marker_bf9c0d82baf5745d2a433a716ebe4cf0 = L.marker(
+                [26.563462, 79.316766],
+                {
+}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var icon_91832a70b74c673c5566c16287568985 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1afed3ce43c5c2d286577ee864b12494 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af9ec411dfa8ddb6ebd05e4ea8aebf39 = $(`<div id="html_af9ec411dfa8ddb6ebd05e4ea8aebf39" style="width: 100.0%; height: 100.0%;"><b>Recommended Station #1</b><br>Ajitmal (Block HWC PHC / CHC)<br>District: Auraiya<br>Cumulative coverage: 48.23%</div>`)[0];
+                popup_1afed3ce43c5c2d286577ee864b12494.setContent(html_af9ec411dfa8ddb6ebd05e4ea8aebf39);
+            
+        
+
+        marker_bf9c0d82baf5745d2a433a716ebe4cf0.bindPopup(popup_1afed3ce43c5c2d286577ee864b12494)
+        ;
+
+        
+    
+    
+            marker_bf9c0d82baf5745d2a433a716ebe4cf0.bindTooltip(
+                `<div>
+                     Recommended #1: Ajitmal (Block HWC PHC / CHC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bf9c0d82baf5745d2a433a716ebe4cf0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bf9c0d82baf5745d2a433a716ebe4cf0.setIcon(icon_91832a70b74c673c5566c16287568985);
+            
+    
+            var circle_d53463ba1d31892ed9f761f9cf76e64c = L.circle(
+                [26.455388, 79.506172],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.18, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var marker_5ae2d4ff082432370d81db8c01d4a2f1 = L.marker(
+                [26.455388, 79.506172],
+                {
+}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var icon_a2530ce4522786c3ce45b5f533d36196 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_803b2e662c61b03b60f49bf42fe1b0e7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21e6a0b9b480577187198f28e4bc81ca = $(`<div id="html_21e6a0b9b480577187198f28e4bc81ca" style="width: 100.0%; height: 100.0%;"><b>Recommended Station #2</b><br>Hotspot: Khanpur Chauraha (Auraiya)<br>District: Auraiya<br>Cumulative coverage: 67.79%</div>`)[0];
+                popup_803b2e662c61b03b60f49bf42fe1b0e7.setContent(html_21e6a0b9b480577187198f28e4bc81ca);
+            
+        
+
+        marker_5ae2d4ff082432370d81db8c01d4a2f1.bindPopup(popup_803b2e662c61b03b60f49bf42fe1b0e7)
+        ;
+
+        
+    
+    
+            marker_5ae2d4ff082432370d81db8c01d4a2f1.bindTooltip(
+                `<div>
+                     Recommended #2: Hotspot: Khanpur Chauraha (Auraiya)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5ae2d4ff082432370d81db8c01d4a2f1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5ae2d4ff082432370d81db8c01d4a2f1.setIcon(icon_a2530ce4522786c3ce45b5f533d36196);
+            
+    
+            var circle_ea023aa824b86e2dbb4756ec1cd2a09c = L.circle(
+                [26.406562, 80.324038],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.18, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var marker_4c474cb8b0c4da1518e64dc7a14696be = L.marker(
+                [26.406562, 80.324038],
+                {
+}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var icon_701e800f068ca5c20eb17811d648a4ad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba117b4d76c8b7d7bdf5cfe2ae461895 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29b4913298e2be67d8d5b0c2e4237cba = $(`<div id="html_29b4913298e2be67d8d5b0c2e4237cba" style="width: 100.0%; height: 100.0%;"><b>Recommended Station #3</b><br>Hotspot: Nobasta Chauraha (Kanpur Nagar)<br>District: Kanpur Nagar<br>Cumulative coverage: 81.28%</div>`)[0];
+                popup_ba117b4d76c8b7d7bdf5cfe2ae461895.setContent(html_29b4913298e2be67d8d5b0c2e4237cba);
+            
+        
+
+        marker_4c474cb8b0c4da1518e64dc7a14696be.bindPopup(popup_ba117b4d76c8b7d7bdf5cfe2ae461895)
+        ;
+
+        
+    
+    
+            marker_4c474cb8b0c4da1518e64dc7a14696be.bindTooltip(
+                `<div>
+                     Recommended #3: Hotspot: Nobasta Chauraha (Kanpur Nagar)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4c474cb8b0c4da1518e64dc7a14696be.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4c474cb8b0c4da1518e64dc7a14696be.setIcon(icon_701e800f068ca5c20eb17811d648a4ad);
+            
+    
+            var circle_adb17cd8021549d8d70b088350f604c9 = L.circle(
+                [27.188123, 78.0016],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.18, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10256.410256410256, "stroke": true, "weight": 2}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var marker_462ea5b22b931e77206f12b24fdf2535 = L.marker(
+                [27.188123, 78.0016],
+                {
+}
+            ).addTo(feature_group_6681c9091b751859d7ac35eaa7b1b389);
+        
+    
+            var icon_8928f94e1ca9f3c1e36b676fc075e9c8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a3879bcb3c35d9fe555c02c56c71fc7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ad5b50b5ebc103cb1243dc674026fd2 = $(`<div id="html_5ad5b50b5ebc103cb1243dc674026fd2" style="width: 100.0%; height: 100.0%;"><b>Recommended Station #4</b><br>Sarojini Nyadu Emergency Hospital<br>District: Agra<br>Cumulative coverage: 92.07%</div>`)[0];
+                popup_5a3879bcb3c35d9fe555c02c56c71fc7.setContent(html_5ad5b50b5ebc103cb1243dc674026fd2);
+            
+        
+
+        marker_462ea5b22b931e77206f12b24fdf2535.bindPopup(popup_5a3879bcb3c35d9fe555c02c56c71fc7)
+        ;
+
+        
+    
+    
+            marker_462ea5b22b931e77206f12b24fdf2535.bindTooltip(
+                `<div>
+                     Recommended #4: Sarojini Nyadu Emergency Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_462ea5b22b931e77206f12b24fdf2535.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_462ea5b22b931e77206f12b24fdf2535.setIcon(icon_8928f94e1ca9f3c1e36b676fc075e9c8);
+            
+    
+            feature_group_6681c9091b751859d7ac35eaa7b1b389.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_db738d9b94532a461990f6b60605dd24 = L.marker(
+                [27.188088, 78.001578],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_d852b3f6aba72be993a9cec83b7a1bd6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_db738d9b94532a461990f6b60605dd24.bindTooltip(
+                `<div>
+                     Trauma Centre: SN Medical College, Agra (Emergency / Trauma Centre)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_db738d9b94532a461990f6b60605dd24.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_db738d9b94532a461990f6b60605dd24.setIcon(icon_d852b3f6aba72be993a9cec83b7a1bd6);
+            
+    
+            var marker_80a69ce021c80622917bec453c318643 = L.marker(
+                [27.158288, 78.389547],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_7b317c484bece57c0305a56e04a86e5c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_80a69ce021c80622917bec453c318643.bindTooltip(
+                `<div>
+                     Trauma Centre: Autonomous State Medical College (ASMC) & S.N.M. District Hospital, Firozabad (Trauma Centre)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_80a69ce021c80622917bec453c318643.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_80a69ce021c80622917bec453c318643.setIcon(icon_7b317c484bece57c0305a56e04a86e5c);
+            
+    
+            var marker_5d2bcca7cd4d25e6851d089d8c70d458 = L.marker(
+                [26.787438, 79.00613],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_c13fca0a60a0eb3281d02885a2dffdee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_5d2bcca7cd4d25e6851d089d8c70d458.bindTooltip(
+                `<div>
+                     Trauma Centre: Dr. Bhimrao Ambedkar (Shri B.A.) District Hospital, Etawah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5d2bcca7cd4d25e6851d089d8c70d458.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5d2bcca7cd4d25e6851d089d8c70d458.setIcon(icon_c13fca0a60a0eb3281d02885a2dffdee);
+            
+    
+            var marker_c0d9c66818841604fc7807801f904916 = L.marker(
+                [26.963131, 78.964613],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_995b93d3bf3c2060f190c19e1dba7ad1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_c0d9c66818841604fc7807801f904916.bindTooltip(
+                `<div>
+                     Trauma Centre: Uttar Pradesh University of Medical Sciences (UPUMS) Trauma Centre, Saifai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c0d9c66818841604fc7807801f904916.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c0d9c66818841604fc7807801f904916.setIcon(icon_995b93d3bf3c2060f190c19e1dba7ad1);
+            
+    
+            var marker_c8a16948ec91dbd005f8a130e0dfa263 = L.marker(
+                [26.372262, 79.954266],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_fefbfeb0c3e4314b8b455e12b42e6cf2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_c8a16948ec91dbd005f8a130e0dfa263.bindTooltip(
+                `<div>
+                     Trauma Centre: Combined District Hospital / District Male Hospital Akbarpur (Mati), Kanpur Dehat (Trauma Centre)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c8a16948ec91dbd005f8a130e0dfa263.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c8a16948ec91dbd005f8a130e0dfa263.setIcon(icon_fefbfeb0c3e4314b8b455e12b42e6cf2);
+            
+    
+            var marker_d22510263117d3e16a32e5499c6b435a = L.marker(
+                [26.479239, 80.311743],
+                {
+}
+            ).addTo(feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb);
+        
+    
+            var icon_a3508e4267fdeb2d4e593c72d7c3b007 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_d22510263117d3e16a32e5499c6b435a.bindTooltip(
+                `<div>
+                     Trauma Centre: LLR Hospital (Hallett Hospital) & GSVM Medical College, Kanpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d22510263117d3e16a32e5499c6b435a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d22510263117d3e16a32e5499c6b435a.setIcon(icon_a3508e4267fdeb2d4e593c72d7c3b007);
+            
+    
+            feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb.addTo(map_017a386254f2e437b633117f29aef4c6);
+        
+    
+            var layer_control_05ca71bdc209f753c30f4fbc8560af78_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_6a6b081f9b9b3dc7119cc9794ee782f4,
+                },
+                overlays :  {
+                    "NH-19 Corridor" : feature_group_bb5912bc1707dcd219469b39c93fe3a7,
+                    "Severity Hotspots (20 cells)" : feature_group_f5d8aadb3ff4f09c2d1616a8c0906a58,
+                    "Current 4 NHAI Bases (20-min reach)" : feature_group_6489233f50bd02a1a53e133ee3aace29,
+                    "Recommended k=4 Bases (20-min reach)" : feature_group_6681c9091b751859d7ac35eaa7b1b389,
+                    "Official Trauma Centres (6)" : feature_group_e81803ee2aa9172a6bc3b3ceb473e2fb,
+                },
+            };
+            let layer_control_05ca71bdc209f753c30f4fbc8560af78 = L.control.layers(
+                layer_control_05ca71bdc209f753c30f4fbc8560af78_layers.base_layers,
+                layer_control_05ca71bdc209f753c30f4fbc8560af78_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_017a386254f2e437b633117f29aef4c6);
+
+        
+</script>
+</html>

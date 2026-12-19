@@ -1,0 +1,11 @@
+city,year,total_accidents,accidents_rank_50_cities,persons_killed,killed_rank_50_cities,persons_injured,source_table,scope_note,source_pdf
+Agra,2020,,,514,,,Table 6.5 (p.83),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Agra,2021,,,549,,,Table 6.5 (p.83),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Agra,2022,,,548,,,Table 6.5 (p.83),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Agra,2023,1007.0,29.0,499,11.0,657.0,Table 6.2 (PDF p.120) & Table 6.5 (p.83),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Agra,2024,1223.0,28.0,586,6.0,984.0,Table 6.2 (PDF p.120) & Table 6.5 (p.83),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Kanpur,2020,,,563,,,Table 6.5 (p.84),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Kanpur,2021,,,598,,,Table 6.5 (p.84),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Kanpur,2022,,,640,,,Table 6.5 (p.84),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Kanpur,2023,1342.0,23.0,638,4.0,985.0,Table 6.2 (PDF p.120) & Table 6.5 (p.84),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf
+Kanpur,2024,1448.0,22.0,560,8.0,1132.0,Table 6.2 (PDF p.120) & Table 6.5 (p.84),"Million-Plus City limits (ALL roads, NOT NH-19 alone)",Road_Accidents_in_India_2024.pdf

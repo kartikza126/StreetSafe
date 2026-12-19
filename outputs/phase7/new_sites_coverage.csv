@@ -1,0 +1,6 @@
+location,lat,lon,toll_plaza_min,recommended_k4_min,within20_toll,within20_k4
+NH-19 Site S1: At the edge of flyover preceded by a merge,27.208906,78.010938,50.5,4.9,False,True
+NH-19 Site S2: At the edge of the flyover; bus pick up area; curve indications,27.209909,78.058051,41.5,11.9,False,True
+NH-19 Site S3: Roadside shops on a flat stretch,27.217346,78.082423,36.7,16.8,False,True
+NH-19 Site S4: A flat stretch,27.231453,78.165599,20.9,33.0,False,False
+NH-19 Site S5: A flat stretch with a speed limit sign,27.23144,78.20538,13.3,40.4,True,False

@@ -1,0 +1,21 @@
+severity_rank,count_rank,rank_shift_count_minus_sev,district,locations,killed,active_site_years,severity_fatal_only,severity_day_8pm5am,severity_night_8pm5am
+1,1,0,Auraiya,Babarpur thana ajitmal; Kasba Ajitmal (2 to 2.5 kms),148.0,4,740.0,501.7,238.3
+2,3,1,Auraiya,Khanpur Chauraha,67.0,3,335.0,227.12,107.88
+3,4,1,Auraiya,Muradganj thana ajitmal,50.0,3,250.0,169.49,80.51
+4,5,1,Kanpur Nagar,Ramadevi Crossing,39.0,3,195.0,132.2,62.8
+5,2,-3,Auraiya,Jallon,39.0,3,195.0,132.2,62.8
+6,11,5,Auraiya,Pratappur thana Ajitmal,34.0,2,170.0,115.25,54.75
+7,6,-1,Agra,Sabzimandi (500 m),31.0,3,155.0,105.08,49.92
+8,9,1,Auraiya,Lalpur thana Ajitmal,29.0,2,145.0,98.31,46.69
+9,8,-1,Auraiya,Anantram thana Auraiya,25.0,2,125.0,84.75,40.25
+10,10,0,Kanpur Nagar,Nobasta Chauraha,20.0,2,100.0,67.8,32.2
+11,7,-4,Firozabad,Tundala (1-1 km),13.0,3,65.0,44.07,20.93
+12,13,1,Kanpur Nagar,Bhoti chauraha,12.0,1,60.0,40.68,19.32
+13,16,3,Agra,Gurudwara,12.0,1,60.0,40.68,19.32
+14,12,-2,Agra,Barahan Tiraha,12.0,1,60.0,40.68,19.32
+15,17,2,Kanpur Nagar,Kargil petrol pump,11.0,1,55.0,37.29,17.71
+16,19,3,Agra,Sahadra chungi,11.0,1,55.0,37.29,17.71
+17,20,3,Kanpur Nagar,Yashodanagar chauraha,10.0,1,50.0,33.9,16.1
+18,15,-3,Auraiya,Dayalpur Auraya,10.0,1,50.0,33.9,16.1
+19,14,-5,Agra,Chaleshar,10.0,1,50.0,33.9,16.1
+20,18,-2,Agra,Kuberpur,10.0,1,50.0,33.9,16.1
