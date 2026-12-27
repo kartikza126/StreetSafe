@@ -1,0 +1,39 @@
+# StreetSafe: NH-19 (Agra to Kanpur) Ambulance Coverage Planner
+
+> Auditable highway ambulance placement planner for Road Safety Hackathon 2027, IIT Madras. Built by Atharv Revat Shukla (Data & Optimisation Lead) and Kartik Chaturvedi (Validation & Product Lead).
+
+## Core Model Results (4 Ambulances, 20-min Target, 40 km/h)
+- Toll-plaza-only baseline: 38.28% (227 / 593 recorded blackspot deaths)
+- StreetSafe recommended 4 posts: 92.07% (546 / 593 recorded deaths, +53.79 pp, +319 deaths reached, 0 new vehicles)
+- With 5th unit (Barahan Tiraha, Agra): 97.98% (581 / 593)
+- With 6th unit (Bhoti Chauraha, Kanpur Nagar): 100.0% (593 / 593)
+
+## Recommended Staging Posts (k=4, 20-min target)
+1. Ajitmal (Block HWC PHC / CHC), Auraiya — 26.563462, 79.316766 (48.23% cumulative, 5 cells)
+2. Khanpur Chauraha, Auraiya — 26.455388, 79.506172 (67.79% cumulative, +3 cells)
+3. Nobasta Chauraha, Kanpur Nagar — 26.406562, 80.324038 (81.28% cumulative, +4 cells)
+4. Sarojini Nyadu Emergency Hospital (SN Medical College), Agra — 27.188123, 78.001600 (92.07% cumulative, +4 cells)
+
+## Optional Scaling Posts
+5. Barahan Tiraha, Agra — 27.236562, 78.194328 (97.98% cumulative, +3 cells)
+6. Bhoti Chauraha, Kanpur Nagar — 26.447639, 80.193427 (100.0% cumulative, +1 cell)
+
+## Validation & Structural Trauma Gap
+- Hold-out A (train 2011, test 2012-13): 34.26% toll vs 78.47% optimised (optimistic; list chosen using all 3 years)
+- Hold-out B (train 2011-12, test 2013): 40.34% toll vs 84.66% optimised
+- 2025 Agra spot-speed survey sites in 20-min reach: 1/5 toll vs 3/5 k=4 (5/5 with k=5)
+- Trauma gap: 15 of 20 hotspot cells (537 deaths / 90.6%) are over 60 minutes from a listed trauma centre; Auraiya carries 402/593 deaths (67.8%) with 0 centrally sanctioned trauma centres (61.4–92.8 min transport).
+- 2023–25 e-DAR black corridors across 6 districts: 124 (Kanpur Nagar 48, Kanpur Dehat 23, Agra 20, Etawah 11, Firozabad 11, Auraiya 9).
+
+## Limitations & Disclosures
+- Public blackspot GPS vintage: MoRTH 2011–13 (place-name geocoded).
+- Baseline is a toll-plaza policy proxy (no public ambulance standing record found).
+- Coverage is reach, not lives saved; recommended posts are not yet site-surveyed.
+- Next step: quarterly re-run on live 7-column iRAD/e-DAR exports plus a 90-day pilot with 2–4 existing ambulances.
+
+## Links
+- Repository: https://github.com/kartikza126/StreetSafe
+- Dashboard: https://kartikza126.github.io/StreetSafe/
+- Idea Document: https://github.com/kartikza126/StreetSafe/blob/main/docs/StreetSafe_Idea_Document.pdf
+- Pitch Deck: https://github.com/kartikza126/StreetSafe/blob/main/docs/StreetSafe_Pitch_Deck.pptx
+- Official Recommendations: https://github.com/kartikza126/StreetSafe/blob/main/docs/Official_Recommendations.md
