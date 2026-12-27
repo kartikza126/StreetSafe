@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kartikza126.github.io/StreetSafe/sitemap.xml
